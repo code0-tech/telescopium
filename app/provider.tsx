@@ -31,7 +31,7 @@ export function RootProvider({children, dir, theme, search, i18n}: RootProviderP
     const LinkComponent = artifactViewer ? ArtifactLink : Link;
     return (
         <FrameworkProvider usePathname={artifactViewer ? useNormalizedPathname : usePathname} useRouter={useRouter} useParams={useParams} Link={LinkComponent as unknown as Framework["Link"]} Image={Image as unknown as Framework["Image"]}>
-            <BaseRootProvider dir={dir} theme={theme} search={search} i18n={i18n}>
+            <BaseRootProvider dir={dir} theme={{...theme, enabled: false}} search={search} i18n={i18n}>
                 {children}
             </BaseRootProvider>
         </FrameworkProvider>

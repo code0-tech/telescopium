@@ -3,3 +3,607 @@
 @import 'fumadocs-ui/css/preset.css';
 
 @source '../node_modules/fumadocs-ui/dist/**/*.js';
+
+/*
+ * Design tokens mirrored from cygnus (src/app/(landing)/globals.css) so the docs look like the landing page.
+ * Change both together.
+ */
+@theme inline {
+    --color-primary: var(--bg-primary);
+    --color-light: var(--bg-light);
+    --color-secondary: var(--bg-secondary);
+    --color-tertiary: var(--bg-tertiary);
+    --color-brand: var(--bg-brand);
+}
+
+@theme static {
+    --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-out-expo: var(--ease-out);
+    --dur-fast: 150ms;
+    --dur-base: 400ms;
+}
+
+:root {
+    --bg-primary: oklch(0.1298 0.0346 288.38);
+    --bg-light: oklch(0.2166 0.0253 287.61);
+    --bg-secondary: oklch(0.781 0.03 292.73);
+    --bg-tertiary: oklch(0.674 0.017 292.6);
+    --bg-info: oklch(0.9018 0.165 157.04);
+    --bg-success: oklch(0.7015 0.2286 141.65);
+    --bg-warning: oklch(0.8385 0.1709 83.34);
+    --bg-error: oklch(0.5591 0.2248 23.97);
+    --bg-brand: oklch(0.9018 0.165 157.04);
+    --bg-aqua: oklch(0.7991 0.1074 233.93);
+}
+
+/* Cygnus is dark only, so the docs are too (the theme is forced to dark in app/provider.tsx). */
+:root,
+.dark {
+    --color-fd-background: var(--bg-primary);
+    --color-fd-foreground: #ffffff;
+    --color-fd-muted: color-mix(in oklab, white 5%, var(--bg-primary));
+    --color-fd-muted-foreground: var(--bg-tertiary);
+    --color-fd-popover: var(--bg-primary);
+    --color-fd-popover-foreground: #ffffff;
+    --color-fd-card: color-mix(in oklab, white 3%, var(--bg-primary));
+    --color-fd-card-foreground: #ffffff;
+    --color-fd-border: rgb(255 255 255 / 0.1);
+    --color-fd-primary: var(--bg-brand);
+    --color-fd-primary-foreground: var(--bg-primary);
+    --color-fd-secondary: var(--bg-light);
+    --color-fd-secondary-foreground: #ffffff;
+    --color-fd-accent: rgb(255 255 255 / 0.1);
+    --color-fd-accent-foreground: #ffffff;
+    --color-fd-ring: rgb(255 255 255 / 0.6);
+    --color-fd-overlay: #070514bf;
+
+    --color-fd-info: var(--bg-aqua);
+    --color-fd-warning: var(--bg-warning);
+    --color-fd-error: var(--bg-error);
+    --color-fd-success: var(--bg-success);
+
+    color-scheme: dark;
+}
+
+.dark #nd-sidebar,
+#nd-sidebar {
+    --color-fd-muted: rgb(255 255 255 / 0.05);
+    --color-fd-secondary: rgb(255 255 255 / 0.05);
+    --color-fd-muted-foreground: var(--bg-tertiary);
+    background-color: var(--bg-primary);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--bg-primary);
+        color: #ffffff;
+        letter-spacing: -0.5px;
+    }
+
+    ::selection {
+        background: var(--color-brand);
+        color: var(--color-primary);
+    }
+}
+
+/* Header: the glass look of the cygnus navigation (tint + backdrop blur + faint border). */
+#nd-nav,
+#nd-subnav {
+    background-color: color-mix(in oklab, var(--bg-primary) 70%, transparent);
+    backdrop-filter: blur(16px);
+    border-color: rgb(255 255 255 / 0.05);
+}
+
+/* Sidebar items: rounded like the cygnus menu items, active one in brand color. */
+#nd-sidebar a,
+#nd-sidebar button,
+#nd-sidebar-mobile a,
+#nd-sidebar-mobile button {
+    border-radius: 0.75rem;
+    transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+/* Selected sidebar item: same Pictor "secondary" surface as the cards (see [data-card] below). */
+#nd-sidebar a[data-active='true'],
+#nd-sidebar-mobile a[data-active='true'] {
+    background: #191825;
+    color: #ffffff;
+    box-shadow: inset 0 1px 1px #bfbfbf1a;
+}
+
+#nd-sidebar a[data-active='true']:hover,
+#nd-sidebar-mobile a[data-active='true']:hover {
+    background: #23212e;
+}
+
+/* The surface marks the selection, so fumadocs' thin indicator line is not needed. */
+#nd-sidebar a[data-active='true']::before,
+#nd-sidebar-mobile a[data-active='true']::before {
+    content: none;
+}
+
+/*
+ * Search field: Pictor's Input (values from @code0-tech/pictor Input.style.css). The shortcut keys look like Pictor's
+ * input__right--placeholder slot. 13px text like cygnus' checkout inputs; Pictor's own 12px reads too small here.
+ */
+button[data-search-full] {
+    gap: 0.563rem;
+    padding: 0.14075rem 0.14075rem 0.14075rem 0.563rem;
+    border: none;
+    border-radius: 1rem;
+    background: #201e2c;
+    color: #ffffff80;
+    font-size: 0.8125rem;
+    box-shadow: inset 0 1px 1px #ffffff1a;
+    transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+button[data-search-full]:hover {
+    background: #bfbfbf26;
+    color: #ffffff80;
+}
+
+button[data-search-full]:active,
+button[data-search-full]:focus-visible {
+    background: #bfbfbf33;
+    outline: none;
+}
+
+button[data-search-full] kbd {
+    border: none;
+    border-radius: 0.85925rem;
+    background: #070514;
+    color: #ffffffbf;
+    padding: 0.4rem 0.563rem;
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+/*
+ * Search dialog: Pictor's Dialog + Command (values from @code0-tech/pictor Dialog.style.css and Command.style.css).
+ * The fumadocs search dialog is the only Radix dialog whose title is hidden, which is what the selector keys on.
+ */
+[role='dialog']:has(> h2.hidden) {
+    border: none;
+    border-radius: 1rem;
+    background: #191825;
+    color: #ffffffbf;
+    padding: 0.563rem;
+    box-shadow: inset 0 1px 1px #bfbfbf1a, 0 25px 50px -12px rgb(0 0 0 / 0.5);
+}
+
+/* No divider lines between header, list and footer; Pictor separates by spacing. */
+[role='dialog']:has(> h2.hidden) > * {
+    border-bottom: none !important;
+}
+
+/* Header row = Pictor Input. */
+[role='dialog']:has(> h2.hidden) > div:has(> input) {
+    padding: 0.14075rem 0.14075rem 0.14075rem 0.563rem;
+    border-radius: 1rem;
+    background: #201e2c;
+    box-shadow: inset 0 1px 1px #ffffff1a;
+    transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+/* Space between input and results only while there are results, so the empty dialog stays evenly padded. */
+[role='dialog']:has(> h2.hidden) > [data-empty='false'] {
+    margin-top: 0.563rem;
+}
+
+[role='dialog']:has(> h2.hidden) > div:has(> input:focus) {
+    background: #bfbfbf33;
+}
+
+[role='dialog']:has(> h2.hidden) input {
+    padding: 0.563rem 0;
+    font-size: 0.875rem;
+    color: #ffffff;
+}
+
+[role='dialog']:has(> h2.hidden) input::placeholder {
+    color: #ffffff80;
+}
+
+[role='dialog']:has(> h2.hidden) > div:has(> input) svg {
+    width: 1rem;
+    height: 1rem;
+    color: #ffffff80;
+}
+
+/* ESC button = Pictor command__shortcut / input__right--placeholder. */
+[role='dialog']:has(> h2.hidden) > div:has(> input) > button {
+    height: auto;
+    border: none;
+    border-radius: 0.85925rem;
+    background: #070514;
+    color: #ffffff80;
+    padding: 0.4rem 0.563rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1rem;
+}
+
+/* Results = Pictor command__item. */
+[role='dialog']:has(> h2.hidden) button[aria-selected] {
+    border-radius: 0.578rem;
+    color: #ffffffbf;
+    transition: background-color 0.12s ease-out, color 0.12s ease-out;
+}
+
+[role='dialog']:has(> h2.hidden) button[aria-selected='true'] {
+    background: #201e2c;
+    color: #ffffff;
+    box-shadow: inset 0 1px 1px #ffffff1a;
+}
+
+/*
+ * Text and heading results are drawn with a vertical guide line at their start (a [role='none'] child). Their highlight
+ * starts right of that line instead of covering it, so it is painted by a pseudo element behind the content.
+ */
+[role='dialog']:has(> h2.hidden) button[aria-selected]:has(> [role='none']) {
+    isolation: isolate;
+}
+
+[role='dialog']:has(> h2.hidden) button[aria-selected='true']:has(> [role='none']) {
+    background: transparent;
+    box-shadow: none;
+}
+
+[role='dialog']:has(> h2.hidden) button[aria-selected='true']:has(> [role='none'])::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 1.125rem;
+    z-index: -1;
+    border-radius: 0.578rem;
+    background: #201e2c;
+    box-shadow: inset 0 1px 1px #ffffff1a;
+}
+
+/* Footer with the tag filter: no extra surface inside the dialog. */
+[role='dialog']:has(> h2.hidden) > div:last-child:not(:has(> input)):not([data-empty]) {
+    background: transparent;
+}
+
+/* Overlay: Pictor's dialog__overlay with the light blur cygnus' SiteDialog adds. */
+.bg-fd-overlay {
+    backdrop-filter: blur(4px);
+}
+
+/* Section switcher at the top of the sidebar (e.g. "Tutorials"): Pictor's select input, same look as the search field. */
+#nd-sidebar button[aria-haspopup='dialog'],
+#nd-sidebar-mobile button[aria-haspopup='dialog'] {
+    border: none;
+    border-radius: 1rem;
+    background: #201e2c;
+    color: #ffffffbf;
+    padding: 0.563rem;
+    box-shadow: inset 0 1px 1px #ffffff1a;
+    transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+#nd-sidebar button[aria-haspopup='dialog']:hover,
+#nd-sidebar-mobile button[aria-haspopup='dialog']:hover {
+    background: #bfbfbf26;
+    color: #ffffffbf;
+}
+
+#nd-sidebar button[aria-haspopup='dialog'][data-state='open'],
+#nd-sidebar-mobile button[aria-haspopup='dialog'][data-state='open'] {
+    background: #bfbfbf33;
+    color: #ffffff;
+}
+
+#nd-sidebar button[aria-haspopup='dialog'] svg,
+#nd-sidebar-mobile button[aria-haspopup='dialog'] svg {
+    color: #ffffff80;
+}
+
+/* Its dropdown (and every other fumadocs popover): Pictor's Menu in the "secondary" color. */
+[data-radix-popper-content-wrapper] > [role='dialog'] {
+    border: 1px solid #191825;
+    border-radius: 1rem;
+    background: #191825;
+    backdrop-filter: none;
+    color: #ffffffbf;
+    padding: 0.422rem;
+    box-shadow: inset 0 1px 1px #bfbfbf1a, 0 10px 15px -3px rgb(0 0 0 / 0.4);
+}
+
+[data-radix-popper-content-wrapper] > [role='dialog'] a {
+    border-radius: 0.578rem;
+    padding: 0.422rem 0.563rem;
+    color: #ffffffbf;
+    transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+[data-radix-popper-content-wrapper] > [role='dialog'] a:hover,
+[data-radix-popper-content-wrapper] > [role='dialog'] a:focus-visible {
+    background: #201e2c;
+    color: #ffffff;
+    box-shadow: inset 0 1px 1px #ffffff1a;
+    outline: none;
+}
+
+/*
+ * Collapsed sidebar: the floating toolbar (expand + search) and the sidebar that slides in on hover are Pictor
+ * "secondary" cards; the toolbar buttons behave like Pictor menu items.
+ */
+[data-sidebar-panel] {
+    gap: 0.14075rem;
+    padding: 0.14075rem;
+    border: none;
+    border-radius: 1rem;
+    background: #191825;
+    color: #ffffff80;
+    box-shadow: inset 0 1px 1px #bfbfbf1a, 0 10px 15px -3px rgb(0 0 0 / 0.4);
+}
+
+[data-sidebar-panel] > button {
+    border-radius: 0.85925rem;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+[data-sidebar-panel] > button:hover,
+[data-sidebar-panel] > button:focus-visible {
+    background: #201e2c;
+    color: #ffffff;
+    box-shadow: inset 0 1px 1px #ffffff1a;
+    outline: none;
+}
+
+#nd-sidebar[data-collapsed='true'] {
+    border: none;
+    border-radius: 1rem;
+    background: #191825;
+    box-shadow: inset 0 1px 1px #bfbfbf1a, 0 10px 15px -3px rgb(0 0 0 / 0.4);
+}
+
+/* Table of contents: tertiary text, white when active, like the cygnus blog TOC. */
+#nd-toc a {
+    color: var(--bg-tertiary);
+    transition: color var(--dur-fast) var(--ease-out);
+}
+
+#nd-toc a:hover,
+#nd-toc a[data-active='true'] {
+    color: #ffffff;
+}
+
+/* Page title and description: typo-section-title / typo-body from cygnus. */
+#nd-page h1 {
+    font-weight: 800;
+    letter-spacing: normal;
+}
+
+#nd-page > p:first-of-type,
+#nd-page h1 + p {
+    color: var(--bg-secondary);
+}
+
+/* Prose: mirrors the htmlClassName of cygnus' blog MarkdownContent. */
+.prose {
+    --tw-prose-body: var(--bg-secondary);
+    --tw-prose-headings: #ffffff;
+    --tw-prose-bold: #ffffff;
+    --tw-prose-links: var(--bg-brand);
+    --tw-prose-bullets: var(--bg-tertiary);
+    --tw-prose-counters: var(--bg-tertiary);
+    --tw-prose-quotes: var(--bg-secondary);
+    --tw-prose-quote-borders: rgb(255 255 255 / 0.1);
+    --tw-prose-code: #ffffff;
+    --tw-prose-hr: rgb(255 255 255 / 0.1);
+    --tw-prose-th-borders: rgb(255 255 255 / 0.1);
+    --tw-prose-td-borders: rgb(255 255 255 / 0.05);
+}
+
+.prose :where(h1, h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
+    font-weight: 800;
+    letter-spacing: normal;
+}
+
+.prose :where(strong):not(:where(.not-prose, .not-prose *)) {
+    letter-spacing: 0.025em;
+}
+
+.prose :where(a):not(:where(.not-prose, .not-prose *, [data-card])) {
+    position: relative;
+    color: var(--bg-brand);
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    transition: background-size var(--dur-fast) var(--ease-out);
+}
+
+.prose :where(a):not(:where(.not-prose, .not-prose *, [data-card])):hover {
+    background-size: 100% 1px;
+}
+
+.prose :where(img):not(:where(.not-prose, .not-prose *)) {
+    border-radius: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.05);
+}
+
+/* Code blocks: Pictor "secondary" card; the title bar is split off like Pictor's card__section--border. */
+#nd-page figure.shiki {
+    border: none;
+    border-radius: 1rem;
+    background: #191825;
+    box-shadow: inset 0 1px 1px #bfbfbf1a;
+}
+
+#nd-page figure.shiki > div:first-child:has(+ div) {
+    border-color: #bfbfbf1a;
+}
+
+/*
+ * Tabs (fumadocs Tabs and code block tabs): one Pictor card holding the tab list and the active panel. The panel
+ * gets no surface of its own, so code blocks, callouts and cards inside it step up to Pictor's next shade (#201e2c).
+ */
+#nd-page div:has(> [role='tablist']) {
+    border: none;
+    border-radius: 1rem;
+    background: #191825;
+    box-shadow: inset 0 1px 1px #bfbfbf1a;
+}
+
+#nd-page [role='tabpanel'] {
+    background: transparent;
+}
+
+#nd-page [role='tabpanel'] figure.shiki,
+#nd-page [role='tabpanel'] div[style*='--callout-color'],
+#nd-page [role='tabpanel'] [data-card='true'] {
+    background: #201e2c;
+    box-shadow: inset 0 1px 1px #ffffff1a;
+}
+
+#nd-page [role='tabpanel'] div[style*='--callout-color'] > svg {
+    color: #201e2c;
+}
+
+/* A code block that is the only content of a panel merges into the tab card. */
+#nd-page [role='tabpanel'] > figure.shiki:only-child {
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Tab triggers: Pictor's Tab (white text, dimmed when inactive, short brand bar centered under the active one). */
+#nd-page [role='tablist'] {
+    gap: 0.563rem;
+}
+
+#nd-page [role='tab'] {
+    position: relative;
+    border: none;
+    color: #ffffff;
+    opacity: 0.5;
+    transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+#nd-page [role='tab']:hover {
+    color: #ffffff;
+    opacity: 0.75;
+}
+
+#nd-page [role='tab'][data-state='active'] {
+    color: #ffffff;
+    opacity: 1;
+}
+
+/* fumadocs' own full-width underline in code block tabs. */
+#nd-page [role='tab'] > div.absolute {
+    display: none;
+}
+
+#nd-page [role='tab'][data-state='active']::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 35%;
+    min-width: 28px;
+    height: 2px;
+    transform: translateX(-50%);
+    border-radius: 50rem 50rem 0 0;
+    background: #70ffb2;
+}
+
+.prose :where(:not(pre) > code):not(:where(.not-prose, .not-prose *)) {
+    background-color: rgb(255 255 255 / 0.05);
+    border-color: rgb(255 255 255 / 0.1);
+    border-radius: 0.375rem;
+}
+
+/*
+ * Cards: Pictor's Card in the "secondary" color, as cygnus' PictorCard renders it (no border, rounded-2xl,
+ * 1px inset highlight on top, slightly lighter on hover). Values copied from @code0-tech/pictor Card.style.css.
+ */
+#nd-page [data-card='true'] {
+    border: none;
+    border-radius: 1rem;
+    background: #191825;
+    color: #ffffff;
+    box-shadow: inset 0 1px 1px #bfbfbf1a;
+    transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+#nd-page a[data-card='true']:hover {
+    background: #23212e;
+}
+
+#nd-page a[data-card='true']:active,
+#nd-page a[data-card='true']:focus-visible {
+    background: #bfbfbf33;
+    outline: none;
+}
+
+#nd-page [data-card='true'] > h3 {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Icon tile inside a card: a smaller Pictor card on top of the card. */
+#nd-page [data-card='true'] > div.not-prose:first-child {
+    border: none;
+    border-radius: 0.5rem;
+    background: #23212e;
+    color: var(--bg-secondary);
+    box-shadow: inset 0 1px 1px #bfbfbf1a;
+}
+
+/* Callouts: Pictor "secondary" card like the other cards; the colored icon alone carries the callout type. */
+#nd-page div[style*='--callout-color'] {
+    border: none;
+    border-radius: 1rem;
+    background: #191825;
+    box-shadow: inset 0 1px 1px #bfbfbf1a;
+    padding: 1rem;
+    gap: 0.75rem;
+}
+
+/* The thin colored side bar fumadocs draws next to the icon. */
+#nd-page div[style*='--callout-color'] > [role='none'] {
+    display: none;
+}
+
+/* The icon's inner glyph is drawn in the card color, so it has to follow the new surface. */
+#nd-page div[style*='--callout-color'] > svg {
+    color: #191825;
+}
+
+/*
+ * Previous / next page links at the bottom of a page: plain text, no frame or surface. Fumadocs gives them no own
+ * attribute, so they are matched as the bordered links of the footer grid (cards use rounded-xl, these rounded-lg).
+ */
+#nd-page .grid > a.rounded-lg.border {
+    border: none;
+    background: transparent;
+    padding-inline: 0;
+}
+
+#nd-page .grid > a.rounded-lg.border:hover {
+    background: transparent;
+}
+
+#nd-page .grid > a.rounded-lg.border > :first-child {
+    transition: color var(--dur-fast) var(--ease-out);
+}
+
+#nd-page .grid > a.rounded-lg.border:hover > :first-child {
+    color: var(--bg-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+    }
+}
