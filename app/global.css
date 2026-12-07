@@ -36,6 +36,16 @@
     --bg-aqua: oklch(0.7991 0.1074 233.93);
 }
 
+/*
+ * Pictor's Flex.style.css (pulled in by its Dialog) ships an unlayered `.flex { display: flex }`. Unlayered rules beat
+ * every Tailwind utility, so responsive ones like `md:hidden` stopped working on elements that also have `flex` (the
+ * mobile header showed up on desktop). revert-layer hands `display` back to the layered Tailwind utilities; the extra
+ * `html` makes this win over Pictor's rule regardless of stylesheet order.
+ */
+html .flex {
+    display: revert-layer;
+}
+
 /* Cygnus is dark only, so the docs are too (the theme is forced to dark in app/provider.tsx). */
 :root,
 .dark {
@@ -100,9 +110,9 @@
 
 /* Sidebar items: rounded like the cygnus menu items, active one in brand color. */
 #nd-sidebar a,
-#nd-sidebar button,
 #nd-sidebar-mobile a,
-#nd-sidebar-mobile button {
+#nd-sidebar button[data-state]:not(.select-input__trigger),
+#nd-sidebar-mobile button[data-state]:not(.select-input__trigger) {
     border-radius: 0.75rem;
     transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
@@ -127,114 +137,79 @@
 }
 
 /*
- * Search field: Pictor's Input (values from @code0-tech/pictor Input.style.css). The shortcut keys look like Pictor's
- * input__right--placeholder slot. 13px text like cygnus' checkout inputs; Pictor's own 12px reads too small here.
+ * Search field, search dialog, section select and the collapsed sidebar toolbar are real Pictor components
+ * (src/components/search, src/components/sidebar). The rules below only fit them into the fumadocs layout.
  */
-button[data-search-full] {
+.search-trigger,
+.search-trigger input {
+    cursor: pointer;
+}
+
+/* Pictor wraps the shortcut keys in a ButtonGroup inside its padded placeholder slot, which made the field 50px tall.
+   Slimmed down so it matches the 31px section select below it. */
+.input-wrapper:has(> input.search-trigger) > .input-wrapper__right {
+    padding: 0;
+    align-items: center;
+    /* The slot's own placeholder surface would nest a second box around the ButtonGroup; only the group stays. */
+    background: transparent;
+    box-shadow: none;
+}
+
+.input-wrapper:has(> input.search-trigger) .button-group {
+    padding: 0.14075rem;
+}
+
+.input-wrapper:has(> input.search-trigger) kbd {
+    padding: 0 0.211rem;
+    font-family: inherit;
+    font-size: 0.6875rem;
+    line-height: 1.125rem;
+}
+
+/* Pictor's select trigger is a bare button inside the input wrapper; input__control gives it the input's padding and
+   type, this lays out value and chevron. */
+.section-select {
+    display: flex;
+    align-items: center;
     gap: 0.563rem;
-    padding: 0.14075rem 0.14075rem 0.14075rem 0.563rem;
-    border: none;
-    border-radius: 1rem;
-    background: #201e2c;
-    color: #ffffff80;
+    width: 100%;
+    text-align: start;
+    color: #ffffffbf;
     font-size: 0.8125rem;
-    box-shadow: inset 0 1px 1px #ffffff1a;
-    transition: background-color var(--dur-fast) var(--ease-out);
 }
 
-button[data-search-full]:hover {
-    background: #bfbfbf26;
-    color: #ffffff80;
+.section-select__content {
+    width: var(--radix-select-trigger-width);
 }
 
-button[data-search-full]:active,
-button[data-search-full]:focus-visible {
-    background: #bfbfbf33;
-    outline: none;
+/* Search dialog: wider than Pictor's 490px default and anchored near the top, so a growing result list does not move
+   the input. Pictor's CSS is unlayered, hence plain selectors with the extra class. */
+.dialog__content.search-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 0.563rem;
+    width: min(640px, calc(100% - 2rem));
+    max-width: none;
+    top: 12vh;
+    bottom: auto;
 }
 
-button[data-search-full] kbd {
-    border: none;
-    border-radius: 0.85925rem;
-    background: #070514;
-    color: #ffffffbf;
-    padding: 0.4rem 0.563rem;
-    font-size: 0.75rem;
-    line-height: 1;
+/* fumadocs' result list inside the Pictor dialog: no own padding, items like Pictor's command__item. */
+.search-dialog [data-empty] > div {
+    padding: 0;
 }
 
-/*
- * Search dialog: Pictor's Dialog + Command (values from @code0-tech/pictor Dialog.style.css and Command.style.css).
- * The fumadocs search dialog is the only Radix dialog whose title is hidden, which is what the selector keys on.
- */
-[role='dialog']:has(> h2.hidden) {
-    border: none;
-    border-radius: 1rem;
-    background: #191825;
-    color: #ffffffbf;
-    padding: 0.563rem;
-    box-shadow: inset 0 1px 1px #bfbfbf1a, 0 25px 50px -12px rgb(0 0 0 / 0.5);
+.search-dialog [data-empty='true'] {
+    display: none;
 }
 
-/* No divider lines between header, list and footer; Pictor separates by spacing. */
-[role='dialog']:has(> h2.hidden) > * {
-    border-bottom: none !important;
-}
-
-/* Header row = Pictor Input. */
-[role='dialog']:has(> h2.hidden) > div:has(> input) {
-    padding: 0.14075rem 0.14075rem 0.14075rem 0.563rem;
-    border-radius: 1rem;
-    background: #201e2c;
-    box-shadow: inset 0 1px 1px #ffffff1a;
-    transition: background-color var(--dur-fast) var(--ease-out);
-}
-
-/* Space between input and results only while there are results, so the empty dialog stays evenly padded. */
-[role='dialog']:has(> h2.hidden) > [data-empty='false'] {
-    margin-top: 0.563rem;
-}
-
-[role='dialog']:has(> h2.hidden) > div:has(> input:focus) {
-    background: #bfbfbf33;
-}
-
-[role='dialog']:has(> h2.hidden) input {
-    padding: 0.563rem 0;
-    font-size: 0.875rem;
-    color: #ffffff;
-}
-
-[role='dialog']:has(> h2.hidden) input::placeholder {
-    color: #ffffff80;
-}
-
-[role='dialog']:has(> h2.hidden) > div:has(> input) svg {
-    width: 1rem;
-    height: 1rem;
-    color: #ffffff80;
-}
-
-/* ESC button = Pictor command__shortcut / input__right--placeholder. */
-[role='dialog']:has(> h2.hidden) > div:has(> input) > button {
-    height: auto;
-    border: none;
-    border-radius: 0.85925rem;
-    background: #070514;
-    color: #ffffff80;
-    padding: 0.4rem 0.563rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.1rem;
-}
-
-/* Results = Pictor command__item. */
-[role='dialog']:has(> h2.hidden) button[aria-selected] {
+.search-dialog button[aria-selected] {
     border-radius: 0.578rem;
     color: #ffffffbf;
     transition: background-color 0.12s ease-out, color 0.12s ease-out;
 }
 
-[role='dialog']:has(> h2.hidden) button[aria-selected='true'] {
+.search-dialog button[aria-selected='true'] {
     background: #201e2c;
     color: #ffffff;
     box-shadow: inset 0 1px 1px #ffffff1a;
@@ -244,16 +219,16 @@ button[data-search-full] kbd {
  * Text and heading results are drawn with a vertical guide line at their start (a [role='none'] child). Their highlight
  * starts right of that line instead of covering it, so it is painted by a pseudo element behind the content.
  */
-[role='dialog']:has(> h2.hidden) button[aria-selected]:has(> [role='none']) {
+.search-dialog button[aria-selected]:has(> [role='none']) {
     isolation: isolate;
 }
 
-[role='dialog']:has(> h2.hidden) button[aria-selected='true']:has(> [role='none']) {
+.search-dialog button[aria-selected='true']:has(> [role='none']) {
     background: transparent;
     box-shadow: none;
 }
 
-[role='dialog']:has(> h2.hidden) button[aria-selected='true']:has(> [role='none'])::after {
+.search-dialog button[aria-selected='true']:has(> [role='none'])::after {
     content: '';
     position: absolute;
     inset: 0 0 0 1.125rem;
@@ -263,98 +238,38 @@ button[data-search-full] kbd {
     box-shadow: inset 0 1px 1px #ffffff1a;
 }
 
-/* Footer with the tag filter: no extra surface inside the dialog. */
-[role='dialog']:has(> h2.hidden) > div:last-child:not(:has(> input)):not([data-empty]) {
-    background: transparent;
-}
-
-/* Overlay: Pictor's dialog__overlay with the light blur cygnus' SiteDialog adds. */
+/* Other fumadocs overlays (mobile sidebar drawer): Pictor's scrim with the light blur cygnus' SiteDialog adds. */
 .bg-fd-overlay {
     backdrop-filter: blur(4px);
 }
 
-/* Section switcher at the top of the sidebar (e.g. "Tutorials"): Pictor's select input, same look as the search field. */
-#nd-sidebar button[aria-haspopup='dialog'],
-#nd-sidebar-mobile button[aria-haspopup='dialog'] {
-    border: none;
-    border-radius: 1rem;
-    background: #201e2c;
-    color: #ffffffbf;
-    padding: 0.563rem;
-    box-shadow: inset 0 1px 1px #ffffff1a;
-    transition: background-color var(--dur-fast) var(--ease-out);
-}
-
-#nd-sidebar button[aria-haspopup='dialog']:hover,
-#nd-sidebar-mobile button[aria-haspopup='dialog']:hover {
-    background: #bfbfbf26;
-    color: #ffffffbf;
-}
-
-#nd-sidebar button[aria-haspopup='dialog'][data-state='open'],
-#nd-sidebar-mobile button[aria-haspopup='dialog'][data-state='open'] {
-    background: #bfbfbf33;
-    color: #ffffff;
-}
-
-#nd-sidebar button[aria-haspopup='dialog'] svg,
-#nd-sidebar-mobile button[aria-haspopup='dialog'] svg {
-    color: #ffffff80;
-}
-
-/* Its dropdown (and every other fumadocs popover): Pictor's Menu in the "secondary" color. */
-[data-radix-popper-content-wrapper] > [role='dialog'] {
-    border: 1px solid #191825;
-    border-radius: 1rem;
-    background: #191825;
-    backdrop-filter: none;
-    color: #ffffffbf;
-    padding: 0.422rem;
-    box-shadow: inset 0 1px 1px #bfbfbf1a, 0 10px 15px -3px rgb(0 0 0 / 0.4);
-}
-
-[data-radix-popper-content-wrapper] > [role='dialog'] a {
-    border-radius: 0.578rem;
-    padding: 0.422rem 0.563rem;
-    color: #ffffffbf;
-    transition: background-color var(--dur-fast) var(--ease-out);
-}
-
-[data-radix-popper-content-wrapper] > [role='dialog'] a:hover,
-[data-radix-popper-content-wrapper] > [role='dialog'] a:focus-visible {
-    background: #201e2c;
-    color: #ffffff;
-    box-shadow: inset 0 1px 1px #ffffff1a;
-    outline: none;
-}
-
-/*
- * Collapsed sidebar: the floating toolbar (expand + search) and the sidebar that slides in on hover are Pictor
- * "secondary" cards; the toolbar buttons behave like Pictor menu items.
- */
+/* Collapsed sidebar: fumadocs' own toolbar is replaced by the Pictor ButtonGroup in src/components/sidebar/Sidebar.tsx. */
 [data-sidebar-panel] {
-    gap: 0.14075rem;
-    padding: 0.14075rem;
-    border: none;
-    border-radius: 1rem;
-    background: #191825;
-    color: #ffffff80;
-    box-shadow: inset 0 1px 1px #bfbfbf1a, 0 10px 15px -3px rgb(0 0 0 / 0.4);
+    display: none !important;
 }
 
-[data-sidebar-panel] > button {
-    border-radius: 0.85925rem;
-    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+/* .button-group doubles the specificity: Pictor's unlayered `.button-group { position: relative }` loads later. */
+.button-group.sidebar-toolbar {
+    position: fixed;
+    top: calc(1rem + var(--fd-docs-row-3, 0px));
+    inset-inline-start: 1rem;
+    z-index: 10;
+    transition: opacity var(--dur-fast) var(--ease-out);
 }
 
-[data-sidebar-panel] > button:hover,
-[data-sidebar-panel] > button:focus-visible {
-    background: #201e2c;
-    color: #ffffff;
-    box-shadow: inset 0 1px 1px #ffffff1a;
-    outline: none;
+@media (max-width: 767px) {
+    .sidebar-toolbar {
+        display: none !important;
+    }
 }
 
+/* While the collapsed sidebar is hovered open, the toolbar steps aside like fumadocs' original one. */
+body:has(#nd-sidebar[data-hovered='true']) .sidebar-toolbar {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* The sidebar that slides in while collapsed: a Pictor "secondary" card. */
 #nd-sidebar[data-collapsed='true'] {
     border: none;
     border-radius: 1rem;
@@ -373,9 +288,9 @@ button[data-search-full] kbd {
     color: #ffffff;
 }
 
-/* Page title and description: typo-section-title / typo-body from cygnus. */
+/* Page title and description. Headings and bold text use 600, never 800 (Pictor's weight scale). */
 #nd-page h1 {
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: normal;
 }
 
@@ -401,12 +316,12 @@ button[data-search-full] kbd {
 }
 
 .prose :where(h1, h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: normal;
 }
 
 .prose :where(strong):not(:where(.not-prose, .not-prose *)) {
-    letter-spacing: 0.025em;
+    font-weight: 600;
 }
 
 .prose :where(a):not(:where(.not-prose, .not-prose *, [data-card])) {

@@ -12,7 +12,7 @@ export const baseOptions: BaseLayoutProps = {
         title: (
             <>
                 <img src={`${process.env.BASE_PATH || ""}/Logo.svg`} alt={"Code0 Logo"} width={20}/>
-                <span className="font-extrabold tracking-normal">CodeZero</span>
+                <span className="font-semibold tracking-normal">CodeZero</span>
             </>
         ),
     },

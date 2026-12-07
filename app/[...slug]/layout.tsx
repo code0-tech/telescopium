@@ -3,11 +3,10 @@ import {RootProvider} from '@/app/provider';
 import {Inter} from 'next/font/google';
 import type {ReactNode} from 'react';
 import {source} from "@/lib/source";
-import {baseOptions} from "@/app/layout.config";
-import {DocsLayout} from "fumadocs-ui/layouts/docs";
+import {DocsShell} from "@/src/components/layout/DocsShell";
 
 const inter = Inter({
-    weight: ['400', '600', '800'],
+    weight: ['400', '600'],
     subsets: ['latin'],
 });
 
@@ -18,11 +17,14 @@ export default function Layout({children}: { children: ReactNode }) {
         <RootProvider search={{
             options: {
                 type: 'static',
+                // The static index is fetched from the client, which does not prefix the base path on its own
+                // (previews are served under BASE_PATH).
+                api: `${process.env.BASE_PATH || ''}/api/search`,
             },
         }}>
-            <DocsLayout tree={source.pageTree} {...baseOptions}>
+            <DocsShell tree={source.pageTree}>
                 {children}
-            </DocsLayout>
+            </DocsShell>
         </RootProvider>
         </body>
         </html>
