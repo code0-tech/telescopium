@@ -5,16 +5,15 @@
     "[IconWorldWww][Website](https://codezero.build/)",
     "---Getting started---",
     "...general",
-    "...sculptor",
     "---Actions---",
-    "[Action SDK](/hercules/getting-started/introduction/)",
-    "[Developed Actions](/centaurus/)",
+    "hercules",
+    "centaurus",
     "---IDE---",
-    "[IDE Frontend](/sculptor/)",
-    "[IDE Backend](/sagittarius/)",
+    "sculptor",
+    "sagittarius",
     "---Runtime---",
-    "[Runtime Gateway](/aquila/)",
-    "[Runtime Adapters](/draco/)",
-    "[Runtime Execution](/taurus/)"
+    "aquila",
+    "draco",
+    "taurus"
   ]
 }
