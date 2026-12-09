@@ -1,7 +1,9 @@
 {
   "title": "Tutorials",
+  "icon": "IconBook2",
   "root": true,
   "pages": [
+    "index",
     "---Getting started---",
     "quick_how-to-login",
     "quick_finding_account_settings",
