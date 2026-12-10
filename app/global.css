@@ -137,6 +137,50 @@ html .flex {
 }
 
 /*
+ * Items inside an opened folder: fumadocs draws a guide line 0.625rem from the start of the folder content
+ * ([class~="before:start-2.5"]). The items span the full width, so their hover and selected surfaces would cover the
+ * line; they are painted by a pseudo element that starts right of it instead.
+ */
+:is(#nd-sidebar, #nd-sidebar-mobile) [class~='before:start-2.5'] :is(a, button) {
+    isolation: isolate;
+}
+
+/* The surface starts at 1rem, so the text moves in to keep the 0.5rem inner spacing of top-level items. fumadocs sets
+   the indent as an inline style, hence !important. A folder nested one level deeper keeps fumadocs' 0.75rem step. */
+:is(#nd-sidebar, #nd-sidebar-mobile) [class~='before:start-2.5'] :is(a, button) {
+    padding-inline-start: 1.5rem !important;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) [class~='before:start-2.5'] div.relative :is(a, button) {
+    padding-inline-start: 2.25rem !important;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) [class~='before:start-2.5'] :is(a, button):hover,
+:is(#nd-sidebar, #nd-sidebar-mobile) [class~='before:start-2.5'] a[data-active='true'] {
+    background: transparent;
+    box-shadow: none;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) [class~='before:start-2.5'] :is(a, button):hover::after,
+:is(#nd-sidebar, #nd-sidebar-mobile) [class~='before:start-2.5'] a[data-active='true']::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 1rem;
+    z-index: -1;
+    border-radius: 0.75rem;
+    background: rgb(255 255 255 / 0.05);
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) [class~='before:start-2.5'] a[data-active='true']::after {
+    background: #191825;
+    box-shadow: inset 0 1px 1px #bfbfbf1a;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) [class~='before:start-2.5'] a[data-active='true']:hover::after {
+    background: #23212e;
+}
+
+/*
  * Search field, search dialog, section select and the collapsed sidebar toolbar are real Pictor components
  * (src/components/search, src/components/sidebar). The rules below only fit them into the fumadocs layout.
  */
