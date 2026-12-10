@@ -3,6 +3,7 @@
   "root": true,
   "pages": [
     "---Getting started---",
+    "quick_cli_install",
     "quick_how-to-login",
     "quick_finding_account_settings",
     "---Workspaces---",
