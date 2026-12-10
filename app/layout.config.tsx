@@ -11,10 +11,12 @@ export const baseOptions: BaseLayoutProps = {
     nav: {
         title: (
             <>
-                <img src={`${process.env.BASE_PATH || ""}/Logo.svg`} alt={"Code0 Logo"} width={16}/>
-                CodeZero
+                <img src={`${process.env.BASE_PATH || ""}/Logo.svg`} alt={"Code0 Logo"} width={20}/>
+                <span className="font-semibold tracking-normal">CodeZero</span>
             </>
         ),
     },
     links: [],
+    // Cygnus is dark only; the theme is forced in app/provider.tsx.
+    themeSwitch: {enabled: false},
 };
