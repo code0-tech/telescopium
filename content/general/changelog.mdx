@@ -9,43 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
-Nothing yet.
-
-## September 26, 2026
-
-<ReleaseInfo version="0.0.0-canary-2885595538-72f0dc618abbcf0b503501260443e44fcbcf7be1" />
-
-Detailed notes for this release are still being written. The release on GitHub, linked above, lists the version of
-each component.
-
-### Configuration changes
-
-- Added `AQUILA_GRPC_EXTERNAL_PORT` (default `8081`)
-
-## September 4, 2026
-
-<ReleaseInfo version="0.0.0-canary-2821608682-64f60183ed488c060e58140d9fac1f4f59fa3a74" />
-
-Detailed notes for this release are still being written. The release on GitHub, linked above, lists the version of
-each component.
-
-### Configuration changes
-
-When you update from an older version, carry these changes over into your `.env` (see
-[Updating](install/updating.mdx)):
-
-- Renamed `AQUILA_SAGITTARIUS_URL` and `AQUILA_SAGITTARIUS_TOKEN` to `AQUILA_BACKEND_URL` and `AQUILA_BACKEND_TOKEN`
-- Replaced `DRACO_REST_HOST`, `DRACO_REST_PORT`, `DRACO_REST_AQUILA_TOKEN` and `DRACO_CRON_AQUILA_TOKEN` with the
-  built-in actions: `AQUILA_ACTION_REST_IDENTIFIER`, `AQUILA_ACTION_REST_TOKEN`, `AQUILA_ACTION_CRON_IDENTIFIER`,
-  `AQUILA_ACTION_CRON_TOKEN` and `REST_ACTION_PORT`
-- Added `ACTION_IMAGE_REGISTRY` and `ACTION_IMAGE_TAG` for the images of the built-in actions
-- Added the backend gateway: `SAGITTARIUS_GATEWAY_HOST`, `SAGITTARIUS_GATEWAY_PORT`, `SAGITTARIUS_GATEWAY_JWT_SECRET`,
-  `SAGITTARIUS_GATEWAY_JWT_TTL_SECONDS` and `SAGITTARIUS_GATEWAY_LOG_LEVEL`
-- Added runtime gateway settings: `AQUILA_LOG_LEVEL`, `AQUILA_NATS_URL`, `AQUILA_NATS_BUCKET`, `AQUILA_GRPC_HOST`,
-  `AQUILA_GRPC_PORT`, `AQUILA_GRPC_HEALTH_SERVICE` and `AQUILA_BACKEND_UNARY_TIMEOUT_SECS`
-- Added OpenTelemetry monitoring: `OPENTELEMETRY_*` (off by default)
-- Removed `SAGITTARIUS_UNARY_RPC_TIMEOUT_SECS`
-
 ## July 4, 2026
 
 <ReleaseInfo version="0.0.0-canary-2651542634-50d3520bc2ff01a6c1d022ed69a48417bbd4259d" />
