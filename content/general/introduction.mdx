@@ -3,6 +3,9 @@ title: Introduction
 icon: IconRocket
 ---
 
+import { Card, Cards } from 'fumadocs-ui/components/card';
+import { IconBook2, IconBulb, IconCode, IconDownload } from '@tabler/icons-react';
+
 CodeZero is a versatile open-source platform designed to streamline how businesses manage operations, automate complex
 processes, and organize professional ecosystems. In a corporate world where data and tasks are often scattered across
 various tools, CodeZero provides a centralized architecture to bring your projects, teams, and business logic into one
@@ -21,7 +24,7 @@ the background.
 
 CodeZero is engineered to meet the demands of modern B2B environments through several key pillars:
 
-- Organizational Hierarchy: Manage complex structures with ease. You can define Organizations, create specific Projects,
+- Organizational Hierarchy: Manage complex structures with ease. You can define Workspaces, create specific Projects,
   and manage Members with granular precision.
 
 - Role Based Access Control: Security and compliance are central to any enterprise. CodeZero allows you to define
@@ -44,3 +47,32 @@ We are currently focused on growing a professional community of early adopters a
 for businesses to help shape a tool that prioritizes modularity, transparency, and efficiency. By integrating CodeZero
 into your workflow, you are not just adopting a tool; you are joining a movement toward more open, adaptable, and
 powerful business management.
+
+## Where to start
+
+<Cards>
+    <Card
+        href="./concepts"
+        icon={<IconBulb />}
+        title="Learn the concepts"
+        description="Workspaces, projects, flows, runtimes and actions: the words you'll meet everywhere."
+    />
+    <Card
+        href="./install"
+        icon={<IconDownload />}
+        title="Install CodeZero"
+        description="Run your own instance with Docker, set up in a few minutes with the setup wizard."
+    />
+    <Card
+        href="./tutorials"
+        icon={<IconBook2 />}
+        title="Follow the tutorials"
+        description="Step-by-step guides from your first login to your first flow."
+    />
+    <Card
+        href="../hercules/getting-started/introduction"
+        icon={<IconCode />}
+        title="Build your own actions"
+        description="Connect CodeZero to any service with the Action SDK."
+    />
+</Cards>

@@ -1,0 +1,47 @@
+---
+title: Configuration
+description: Where the .env file of your CodeZero installation is, and how to apply changes to it.
+icon: IconAdjustments
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+
+CodeZero is configured with one `.env` file.
+
+## Where the file is and how to apply changes
+
+<Tabs groupId="install-method" items={['CLI install', 'Manual install']}>
+<Tab value="CLI install">
+
+The wizard writes the file to `.codezero/.env`, in the folder you ran `./codezero setup` in.
+
+To change an answer you gave the wizard (admin account, profiles, registry, edition, version), run the wizard
+again. Your current answers are filled in and your secrets are kept:
+
+```bash
+./codezero configure
+```
+
+For any other value, edit `.codezero/.env` and restart:
+
+```bash
+./codezero start
+```
+
+</Tab>
+<Tab value="Manual install">
+
+The file is `codezero/docker-compose/.env` in your clone. Edit it, then apply the changes:
+
+```bash
+docker compose up -d
+```
+
+</Tab>
+</Tabs>
+
+## All settings
+
+<UnderConstruction>
+  A reference for every value in the `.env` file is on its way.
+</UnderConstruction>

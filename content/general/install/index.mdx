@@ -1,0 +1,87 @@
+---
+title: Installation
+description: Run your own CodeZero instance with Docker, on your computer or on a server.
+icon: IconDownload
+---
+
+import { Card, Cards } from 'fumadocs-ui/components/card';
+import { Callout } from 'fumadocs-ui/components/callout';
+import {
+    IconAdjustments,
+    IconRefresh,
+    IconServer,
+    IconSparkles,
+    IconTerminal2,
+    IconTool,
+} from '@tabler/icons-react';
+
+CodeZero runs as a set of Docker containers: the IDE, its backend, a database and the runtime that executes your
+flows. You can run all of it on your own computer to try it out, or on a server for your team.
+
+<Callout type="info">
+  CodeZero is in active development and currently ships pre-release (canary) versions. Expect changes between
+  versions, and check the [Changelog](../changelog.mdx) before you update.
+</Callout>
+
+## Requirements
+
+- **Docker** with the **Compose v2 plugin**: `docker compose version` must work.
+  [Install Docker](https://docs.docker.com/get-docker/)
+- **Ports 80 and 443** free on the machine (they can be changed, see [Configuration](./configuration.mdx))
+- **For the setup wizard:** Linux (x86_64), macOS (Apple Silicon or Intel) or Windows (x86_64)
+- **For the manual install:** Git
+
+## Choose how to install
+
+<Cards>
+    <Card
+        href="./cli"
+        icon={<IconTerminal2 />}
+        title="CLI install (recommended)"
+        description="A setup wizard asks a few questions, generates all secrets and starts CodeZero for you."
+    />
+    <Card
+        href="./manual"
+        icon={<IconTool />}
+        title="Manual install"
+        description="Clone a release, edit the .env file yourself and start it with Docker Compose."
+    />
+</Cards>
+
+| | CLI install | Manual install |
+| --- | --- | --- |
+| Configuration | Wizard asks, writes `.codezero/.env` | You edit `.env` by hand |
+| Secrets | Generated for you | You replace the defaults yourself |
+| Day-to-day | `codezero start`, `stop`, `status`, `logs` | `docker compose` commands |
+| Updating | `codezero --upgrade --tag <version>` | Check out the new release, pull the images |
+
+## After the installation
+
+<Cards>
+    <Card
+        href="./configuration"
+        icon={<IconAdjustments />}
+        title="Configuration"
+        description="All settings in the .env file: address, ports, admin account, profiles, versions and secrets."
+    />
+    <Card
+        href="./runtimes"
+        icon={<IconServer />}
+        title="Connecting runtimes"
+        description="Connect additional runtimes to your instance with a token from the IDE."
+    />
+    <Card
+        href="./velorum"
+        icon={<IconSparkles />}
+        title="AI (Velorum)"
+        description="Turn on CodeZero's AI features and connect the language models you want to use."
+    />
+    <Card
+        href="./updating"
+        icon={<IconRefresh />}
+        title="Updating"
+        description="Move your installation to a newer CodeZero version and keep your data and settings."
+    />
+</Cards>
+
+Something not working? See [Troubleshooting](../troubleshooting.mdx).

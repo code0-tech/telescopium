@@ -1,16 +1,54 @@
 ---
 title: Changelog
+description: What changed in each CodeZero release.
 icon: IconRestore
 ---
-
-<!-- rumdl-configure-file { "MD013": { "headings": false } } -->
 
 All notable changes to the CodeZero software will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## Unreleased
 
-## [[0.0.0-canary-2651542634-50d3520bc2ff01a6c1d022ed69a48417bbd4259d]](https://github.com/code0-tech/codezero/releases/tag/0.0.0-canary-2651542634-50d3520bc2ff01a6c1d022ed69a48417bbd4259d) - 2026-07-04
+Nothing yet.
+
+## September 26, 2026
+
+<ReleaseInfo version="0.0.0-canary-2885595538-72f0dc618abbcf0b503501260443e44fcbcf7be1" />
+
+Detailed notes for this release are still being written. The release on GitHub, linked above, lists the version of
+each component.
+
+### Configuration changes
+
+- Added `AQUILA_GRPC_EXTERNAL_PORT` (default `8081`)
+
+## September 4, 2026
+
+<ReleaseInfo version="0.0.0-canary-2821608682-64f60183ed488c060e58140d9fac1f4f59fa3a74" />
+
+Detailed notes for this release are still being written. The release on GitHub, linked above, lists the version of
+each component.
+
+### Configuration changes
+
+When you update from an older version, carry these changes over into your `.env` (see
+[Updating](install/updating.mdx)):
+
+- Renamed `AQUILA_SAGITTARIUS_URL` and `AQUILA_SAGITTARIUS_TOKEN` to `AQUILA_BACKEND_URL` and `AQUILA_BACKEND_TOKEN`
+- Replaced `DRACO_REST_HOST`, `DRACO_REST_PORT`, `DRACO_REST_AQUILA_TOKEN` and `DRACO_CRON_AQUILA_TOKEN` with the
+  built-in actions: `AQUILA_ACTION_REST_IDENTIFIER`, `AQUILA_ACTION_REST_TOKEN`, `AQUILA_ACTION_CRON_IDENTIFIER`,
+  `AQUILA_ACTION_CRON_TOKEN` and `REST_ACTION_PORT`
+- Added `ACTION_IMAGE_REGISTRY` and `ACTION_IMAGE_TAG` for the images of the built-in actions
+- Added the backend gateway: `SAGITTARIUS_GATEWAY_HOST`, `SAGITTARIUS_GATEWAY_PORT`, `SAGITTARIUS_GATEWAY_JWT_SECRET`,
+  `SAGITTARIUS_GATEWAY_JWT_TTL_SECONDS` and `SAGITTARIUS_GATEWAY_LOG_LEVEL`
+- Added runtime gateway settings: `AQUILA_LOG_LEVEL`, `AQUILA_NATS_URL`, `AQUILA_NATS_BUCKET`, `AQUILA_GRPC_HOST`,
+  `AQUILA_GRPC_PORT`, `AQUILA_GRPC_HEALTH_SERVICE` and `AQUILA_BACKEND_UNARY_TIMEOUT_SECS`
+- Added OpenTelemetry monitoring: `OPENTELEMETRY_*` (off by default)
+- Removed `SAGITTARIUS_UNARY_RPC_TIMEOUT_SECS`
+
+## July 4, 2026
+
+<ReleaseInfo version="0.0.0-canary-2651542634-50d3520bc2ff01a6c1d022ed69a48417bbd4259d" />
 
 ### Added
 
@@ -111,7 +149,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Rest Auth Type missing undefined option: [#363](https://github.com/code0-tech/code0-definition/issues/363)
 - JSON conversion of infinite value causing a panic in Rust: [#309](https://github.com/code0-tech/tucana/issues/309)
 
-## [[0.0.0-canary-2479774825-5f30e1cf348478a20d0d708f31e863f5e521b368]](https://github.com/code0-tech/codezero/releases/tag/0.0.0-canary-2479774825-5f30e1cf348478a20d0d708f31e863f5e521b368) - 2026-04-25
+## April 25, 2026
+
+<ReleaseInfo version="0.0.0-canary-2479774825-5f30e1cf348478a20d0d708f31e863f5e521b368" />
 
 ### Added
 
@@ -177,7 +217,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Missing start node handling for validation service and flow input requirements: [#910](https://github.com/code0-tech/sagittarius/issues/910), [#911](https://github.com/code0-tech/sagittarius/issues/911)
 - Final validation follow-ups for string conversion and reference updates: [#912](https://github.com/code0-tech/sagittarius/issues/912), [#917](https://github.com/code0-tech/sagittarius/issues/917)
 
-## [[0.0.0-canary-2356067148-c06e576791513b10dbcb10aa3b0420b87178a205]](https://github.com/code0-tech/codezero/releases/tag/0.0.0-canary-2356067148-c06e576791513b10dbcb10aa3b0420b87178a205) - 2026-02-28
+## February 28, 2026
+
+<ReleaseInfo version="0.0.0-canary-2356067148-c06e576791513b10dbcb10aa3b0420b87178a205" />
 
 ### Added
 

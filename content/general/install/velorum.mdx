@@ -1,0 +1,109 @@
+---
+title: AI (Velorum)
+description: Turn on CodeZero's AI features and connect the language models you want to use.
+icon: IconSparkles
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+
+Velorum is the AI orchestrator that powers CodeZero's AI features. It gives CodeZero one interface to one or more
+language models, which you configure entirely in your `.env` file.
+
+<Steps>
+<Step>
+
+## Turn on the AI profile
+
+<Tabs groupId="install-method" items={['CLI install', 'Manual install']}>
+<Tab value="CLI install">
+
+Run the wizard again and select **ai** in the **Runtime profiles** question (move with the arrow keys, select
+with **Space**, confirm with **Enter**). Your other answers and secrets are kept:
+
+```bash
+./codezero configure
+```
+
+</Tab>
+<Tab value="Manual install">
+
+Make sure `ide_velorum` is part of `COMPOSE_PROFILES` in your `.env`:
+
+```bash title=".env"
+COMPOSE_PROFILES=ide,runtime,ide_velorum
+```
+
+</Tab>
+</Tabs>
+
+To turn the AI features off again, remove the profile. To switch Velorum off while the profile stays active, set
+`VELORUM_ENABLED=false`.
+
+</Step>
+<Step>
+
+## Check the Velorum service
+
+These values configure the Velorum service itself. The defaults work as they are:
+
+- `VELORUM_HOST`: the host name the backend reaches Velorum at. Defaults to the `velorum` container.
+- `VELORUM_PORT`: the gRPC port Velorum listens on (default `50051`).
+- `VELORUM_JWT_SECRET`: secret used to sign Velorum's tokens. The wizard generates it; in the manual install,
+  replace the example value with a random one (`openssl rand -hex 16`).
+
+</Step>
+<Step>
+
+## Add your models
+
+Each model is configured with a set of `VELORUM_MODEL_<SLOT>_*` variables. `<SLOT>` is a name you choose
+(e.g. `GPT5`, `CLAUDE`, `LLAMA`); it only groups the variables of one model. Repeat the set for every model you
+want to offer.
+
+Add them to your `.env` (`.codezero/.env` for the CLI install):
+
+```bash title=".env"
+VELORUM_MODEL_GPT5_IDENTIFIER=gpt-5
+VELORUM_MODEL_GPT5_NAME='GPT 5'
+VELORUM_MODEL_GPT5_CAPABILITIES=explain,generate
+# only if the provider is reached through a non-default base URL
+VELORUM_MODEL_GPT5_API=
+# or openrouter/openai/gpt-5, etc. depending on the provider
+VELORUM_MODEL_GPT5_PROVIDER=openai/gpt-5
+VELORUM_MODEL_GPT5_AUTH=your-secret-token
+VELORUM_MODEL_GPT5_TOKEN_COST=1
+```
+
+| Variable | Description |
+| --- | --- |
+| `IDENTIFIER` | Stable identifier CodeZero uses to reference this model |
+| `NAME` | Name shown in the IDE |
+| `CAPABILITIES` | Comma-separated list of what the model can do, e.g. `explain`, `generate` |
+| `API` | Optional. Base URL of the provider, if it isn't the default one |
+| `PROVIDER` | Provider and model in the format Velorum expects, e.g. `openai/gpt-5` or `openrouter/openai/gpt-5` |
+| `AUTH` | API key used to call the provider |
+| `TOKEN_COST` | Multiplier applied to the token usage of this model |
+
+<Callout type="warn">
+  `AUTH` is your provider's API key. Keep your `.env` file private.
+</Callout>
+
+</Step>
+<Step>
+
+## Restart CodeZero
+
+Restart so Velorum and the backend pick up the new configuration:
+
+```bash
+# CLI install
+./codezero start
+
+# Manual install
+docker compose up -d
+```
+
+</Step>
+</Steps>
