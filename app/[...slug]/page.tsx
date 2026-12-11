@@ -17,6 +17,8 @@ import {Command, CommandList} from "@/src/components/CommandList";
 import ComponentCard from "@/src/components/ComponentCard";
 import {EnvTable, EnvVar} from "@/src/components/EnvTable";
 import {File, Files, Folder} from "fumadocs-ui/components/files";
+import Term from "@/src/components/Term";
+import Since from "@/src/components/Since";
 
 export default async function Page(props: {
     params: Promise<{ slug?: string[] }>;
@@ -60,6 +62,8 @@ export default async function Page(props: {
                         Files,
                         Folder,
                         File,
+                        Term,
+                        Since,
                     })}
                 />
                 {stub && <UnderConstruction/>}
