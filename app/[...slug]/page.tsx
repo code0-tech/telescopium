@@ -12,6 +12,11 @@ import UnderConstruction from "@/src/components/UnderConstruction";
 import ReleaseInfo from "@/src/components/ReleaseInfo";
 import NextSteps from "@/src/components/NextSteps";
 import Terminal from "@/src/components/Terminal";
+import Badge from "@/src/components/Badge";
+import {Command, CommandList} from "@/src/components/CommandList";
+import ComponentCard from "@/src/components/ComponentCard";
+import {EnvTable, EnvVar} from "@/src/components/EnvTable";
+import {File, Files, Folder} from "fumadocs-ui/components/files";
 
 export default async function Page(props: {
     params: Promise<{ slug?: string[] }>;
@@ -46,6 +51,15 @@ export default async function Page(props: {
                         ReleaseInfo,
                         NextSteps,
                         Terminal,
+                        Badge,
+                        CommandList,
+                        Command,
+                        ComponentCard,
+                        EnvTable,
+                        EnvVar,
+                        Files,
+                        Folder,
+                        File,
                     })}
                 />
                 {stub && <UnderConstruction/>}
