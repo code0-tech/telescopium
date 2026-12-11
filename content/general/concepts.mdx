@@ -1,0 +1,70 @@
+---
+title: Concepts
+description: The words you'll meet in CodeZero, and how its parts fit together.
+icon: IconBulb
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+This page explains the terms used throughout the docs and the IDE. You don't need all of it to get started:
+read [What you work with](#what-you-work-with) first, and come back to [How CodeZero is built](#how-codezero-is-built)
+when you install or operate CodeZero.
+
+## What you work with
+
+| Term | What it is |
+| --- | --- |
+| **Workspace** | A place for a team to work together. It holds projects, members, roles and runtimes. Every account also has a **personal workspace** that only belongs to you |
+| **Project** | Groups the flows, modules and runtimes for one purpose inside a workspace |
+| **Flow** | An automation you build visually. It starts with a **trigger** and then runs the **nodes** connected to it |
+| **Trigger** | What starts a flow, for example a **Webhook** (an HTTP request) or a schedule |
+| **Node** | One step in a flow: a function with parameters, connected to the next step |
+| **Execution** | One run of a flow. You can inspect what each node received and returned |
+| **Runtime** | The engine that executes your flows. A project uses one or more runtimes |
+| **Action** | An add-on for the runtime that connects flows to other services, for example the built-in REST and cron actions |
+| **Member** | A user who belongs to a workspace |
+| **Role** | A set of permissions. Members get roles, and roles decide what they may do in the workspace |
+
+The [Tutorials](./tutorials/index.mdx) walk through each of these in the IDE.
+
+## How CodeZero is built
+
+CodeZero is a set of services. Each one has a name from the night sky, which you'll see in container names, the
+`.env` file and the setup wizard:
+
+```mermaid
+graph LR
+  Browser([Browser]) --> Sculptor
+  Sculptor["Sculptor<br/>IDE frontend"] --> Sagittarius
+  Sagittarius["Sagittarius<br/>IDE backend"] --> Postgres[(PostgreSQL)]
+  Sagittarius --> Velorum["Velorum<br/>AI orchestrator"]
+  Sagittarius --> Aquila
+
+  subgraph Runtime
+    Aquila["Aquila<br/>runtime gateway"]
+    Taurus["Taurus<br/>execution engine"]
+    Actions["Actions<br/>REST, cron, ..."]
+    NATS[(NATS)]
+  end
+
+  Taurus --> Aquila
+  Actions --> Aquila
+  Aquila --> NATS
+  Taurus --> NATS
+```
+
+| Name | Role | Docs |
+| --- | --- | --- |
+| **Sculptor** | The IDE in your browser | [IDE Frontend](../sculptor/index.mdx) |
+| **Sagittarius** | Backend of the IDE: stores users, workspaces, projects and flows, and provides the GraphQL API | [IDE Backend](../sagittarius/index.mdx) |
+| **Aquila** | Gateway of the runtime: keeps flows and definitions in sync with Sagittarius and routes everything in and out of the runtime | [Runtime Gateway](../aquila/index.mdx) |
+| **Taurus** | Executes the functions and parameters defined in your flows | [Runtime Execution](../taurus/index.mdx) |
+| **Draco** | Protocol adapters (for example an HTTP server) that accept requests and trigger flow executions | [Runtime Adapters](../draco/index.mdx) |
+| **Actions** | Add-ons that connect flows to other services. Built with the Action SDK (Hercules) | [Action SDK](../hercules/getting-started/introduction.mdx), [Developed Actions](../centaurus/index.mdx) |
+| **Velorum** | Connects CodeZero to language models for its AI features | [AI (Velorum)](./install/velorum.mdx) |
+| **Reticulum** | Builds and packages CodeZero releases, including the files the setup wizard uses | [Build & deployment](../reticulum/index.mdx) |
+
+<Callout type="info">
+  The IDE and the runtime don't have to run on the same machine. A runtime only needs a token to connect, see
+  [Connecting runtimes](./install/runtimes.mdx).
+</Callout>

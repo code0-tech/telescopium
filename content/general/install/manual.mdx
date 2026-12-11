@@ -1,0 +1,146 @@
+---
+title: Manual install
+description: Install CodeZero by cloning a release and starting it with Docker Compose.
+icon: IconTool
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+
+In the manual install you clone a CodeZero release, edit its `.env` file yourself and start it with Docker Compose.
+Choose this if you want full control over the configuration. Otherwise the [CLI install](./cli.mdx) is quicker:
+it does all of these steps for you.
+
+<Callout type="info">
+  **Prerequisite:** Git and Docker with the Compose plugin are installed. See [Requirements](./index.mdx#requirements).
+</Callout>
+
+<Steps>
+<Step>
+
+## Clone a release
+
+Find the version you want to install on the
+[CodeZero releases page](https://github.com/code0-tech/codezero/releases). We recommend the newest one.
+Clone that version:
+
+```bash
+git clone --branch <version> https://github.com/code0-tech/codezero.git
+```
+
+Go to the deployment folder:
+
+```bash
+cd codezero/docker-compose/
+```
+
+</Step>
+<Step>
+
+## Configure the `.env` file
+
+All settings are in the `.env` file in this folder. Open it:
+
+```bash
+nano .env
+```
+
+Set at least these values:
+
+```bash title=".env"
+# the address and ports the IDE is reachable at
+HOSTNAME=localhost
+HTTP_PORT=80
+HTTPS_PORT=443
+
+# [!code highlight:2]
+INITIAL_ROOT_PASSWORD=root
+INITIAL_ROOT_MAIL=root@code0.tech
+...
+# Available services: ide, runtime, ide_velorum (AI orchestrator)
+COMPOSE_PROFILES=ide,runtime,ide_velorum
+
+IMAGE_REGISTRY=registry.gitlab.com/code0-tech/packages
+# [!code highlight:3]
+IMAGE_TAG=<version>
+# ce or ee
+IMAGE_EDITION=ce
+```
+
+- `INITIAL_ROOT_MAIL`, `INITIAL_ROOT_PASSWORD`: the root administrator you log in with first.
+- `IMAGE_TAG`: the same version you cloned.
+- `IMAGE_EDITION`: `ce` for the Community Edition.
+- `COMPOSE_PROFILES`: which parts are started. Remove `ide_velorum` if you don't want the AI features.
+
+[Configuration](./configuration.mdx) explains every value in the file.
+
+</Step>
+<Step>
+
+## Replace the secrets
+
+The `.env` file contains example secrets so you can try CodeZero locally. **Replace them before anyone else can
+reach your instance.** Generate a new random value for each of them, for example with:
+
+```bash
+openssl rand -hex 16
+```
+
+```bash title=".env"
+# [!code highlight:4]
+SAGITTARIUS_DB_ENCRYPTION_PRIMARY_KEY=YzaMv4bXYK84unYIQI4Ms4sV3ucbvWs0
+SAGITTARIUS_DB_ENCRYPTION_DETERMINISTIC_KEY=jgTaxTqzM15ved1S8HdXrqrjfCfF5R0h
+SAGITTARIUS_DB_ENCRYPTION_KEY_DERIVATION_SALT=Z6zcLTgobXLYjXUslRsLMKxvXKq3j6DJ
+SAGITTARIUS_RAILS_SECRET_KEY_BASE=MVMD6CtQwEWrQ28TdokQakbG2FG5abOn
+...
+# [!code highlight]
+SAGITTARIUS_GATEWAY_JWT_SECRET=12a216bf2e5fb54e4f97dc74f222bfb8
+...
+# [!code highlight]
+VELORUM_JWT_SECRET=088cfc7a7fc2b07696d8ee5e1ea9d642
+```
+
+<Callout type="warn">
+  Set the database encryption keys **before the first start** and don't change them afterwards: data encrypted
+  with the old keys can't be read any more.
+</Callout>
+
+The runtime tokens (`INITIAL_RUNTIME_TOKEN`, `AQUILA_BACKEND_TOKEN`, `TAURUS_AQUILA_TOKEN`,
+`AQUILA_ACTION_REST_TOKEN`, `AQUILA_ACTION_CRON_TOKEN`) should be changed too. `INITIAL_RUNTIME_TOKEN` and
+`AQUILA_BACKEND_TOKEN` must have the same value, so the runtime can connect right away.
+
+</Step>
+<Step>
+
+## Start CodeZero
+
+Start all containers in the background:
+
+```bash
+docker compose up -d
+```
+
+The first start downloads all images and can take a few minutes. Check that every service is running:
+
+```bash
+docker compose ps
+```
+
+Then open the IDE in your browser, by default at [http://localhost/](http://localhost/), and log in with the root
+account from your `.env`. The [Logging in](../tutorials/quick_how-to-login.mdx) tutorial shows how.
+
+</Step>
+</Steps>
+
+## Managing your installation
+
+Run these commands in the `codezero/docker-compose/` folder:
+
+| Command | What it does |
+| --- | --- |
+| `docker compose ps` | Shows the state of every service |
+| `docker compose logs [service] [-f]` | Shows the logs of one service, or of all of them. `-f` keeps following them |
+| `docker compose stop` | Stops CodeZero |
+| `docker compose up -d` | Starts CodeZero, and applies changes you made to `.env` |
+
+To install a newer version, see [Updating](./updating.mdx).

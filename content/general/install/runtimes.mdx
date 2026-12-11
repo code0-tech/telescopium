@@ -1,0 +1,97 @@
+---
+title: Connecting runtimes
+description: Create a runtime token in the IDE and connect your runtime with it.
+icon: IconServer
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+
+A **runtime** is the engine that executes your flows. It connects to your CodeZero instance with a token.
+
+<Callout type="info">
+  You only need this page if you didn't set up a runtime token during the installation. The setup wizard does it
+  for you, and the manual install connects right away if `INITIAL_RUNTIME_TOKEN` and `AQUILA_BACKEND_TOKEN` have the
+  same value (see [Configuration](./configuration.mdx)).
+</Callout>
+
+<Steps>
+<Step>
+
+## Log in
+
+Log in to the IDE with your root administrator account. The [Logging in](../tutorials/quick_how-to-login.mdx)
+tutorial shows how.
+
+![CodeZero](../../../public/install/runtimes/cZ_01_login.png)
+
+</Step>
+<Step>
+
+## Open a workspace
+
+Open your personal workspace, or create a workspace for your team.
+
+![CodeZero](../../../public/install/runtimes/cZ_02_openWorkspace.png)
+
+</Step>
+<Step>
+
+## Open the runtimes
+
+Click the **Runtimes** icon in the icon bar on the left.
+
+![CodeZero](../../../public/install/runtimes/cZ_03_clickRuntimes.png)
+
+</Step>
+<Step>
+
+## Create a runtime
+
+Create a new runtime. Give it a **name** and a **description**, then click **Create runtime**.
+
+![CodeZero](../../../public/install/runtimes/cZ_04_createRuntime.png)
+
+</Step>
+<Step>
+
+## Copy the token
+
+The IDE shows **Runtime created successfully** and a token for the new runtime. Copy the token: it links your
+runtime to your CodeZero instance.
+
+![CodeZero](../../../public/install/runtimes/cZ_05_copyToken.png)
+
+</Step>
+<Step>
+
+## Add the token to your `.env`
+
+Set the copied token as `AQUILA_BACKEND_TOKEN` in the `.env` of your installation (`.codezero/.env` for the CLI
+install):
+
+```bash title=".env"
+# [!code highlight]
+AQUILA_BACKEND_TOKEN=<copied token>
+```
+
+</Step>
+<Step>
+
+## Restart CodeZero
+
+Restart so the runtime connects with the new token:
+
+```bash
+# CLI install
+./codezero start
+
+# Manual install
+docker compose up -d
+```
+
+</Step>
+</Steps>
+
+To run a runtime on another machine, see the [Runtime Gateway](../../aquila/installation.mdx) and
+[Runtime Execution](../../taurus/installation.mdx) docs.

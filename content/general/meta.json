@@ -3,9 +3,10 @@
   "root": true,
   "pages": [
     "introduction",
+    "concepts",
     "install",
-    "changelog",
     "[IconBook2][Tutorials](/general/tutorials/)",
-    "troubleshooting"
+    "troubleshooting",
+    "changelog"
   ]
 }

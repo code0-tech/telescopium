@@ -1,20 +1,21 @@
 {
   "pages": [
-    "---Socials---",
-    "[IconBrandGithub][Github](https://github.com/code0-tech)",
-    "[IconWorldWww][Website](https://codezero.build/)",
-    "---Getting started---",
+    "---Get started---",
     "...general",
-    "...sculptor",
     "---Actions---",
-    "[Action SDK](/hercules/getting-started/introduction/)",
-    "[Developed Actions](/centaurus/)",
-    "---IDE---",
-    "[IDE Frontend](/sculptor/)",
-    "[IDE Backend](/sagittarius/)",
-    "---Runtime---",
-    "[Runtime Gateway](/aquila/)",
-    "[Runtime Adapters](/draco/)",
-    "[Runtime Execution](/taurus/)"
+    "[IconCode][Action SDK](/hercules/getting-started/introduction/)",
+    "[IconPuzzle][Developed Actions](/centaurus/)",
+    "---API---",
+    "[IconApi][GraphQL API](/sagittarius/graphql/)",
+    "---Architecture---",
+    "[IconLayout][IDE Frontend](/sculptor/)",
+    "[IconDatabase][IDE Backend](/sagittarius/)",
+    "[IconRouter][Runtime Gateway](/aquila/)",
+    "[IconPlug][Runtime Adapters](/draco/)",
+    "[IconCpu][Runtime Execution](/taurus/)",
+    "[IconPackage][Build & Deployment](/reticulum/)",
+    "---Links---",
+    "[IconBrandGithub][Github](https://github.com/code0-tech)",
+    "[IconWorldWww][Website](https://codezero.build/)"
   ]
 }
