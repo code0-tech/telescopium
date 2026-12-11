@@ -8,7 +8,7 @@ import { Callout } from 'fumadocs-ui/components/callout';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 Welcome to the **Tutorials**! In this guide we'll open the IDE of your CodeZero installation and log in as
-the root administrator for the first time.
+the <Term name="root administrator" /> for the first time.
 
 <Callout type="info">
   **Prerequisite:** CodeZero is installed and running. If not, follow the [Installation](../install/index.mdx)
@@ -25,14 +25,14 @@ the root administrator for the first time.
 
 ### Local machine
 
-If CodeZero runs on the computer you are using right now, use the loopback address:
+If CodeZero runs on the computer you are using right now, use the loopback address <Term name="localhost" />:
 
 ```text
 http://localhost
 ```
 
 <Callout type="info">
-This only works if the browser and the Docker containers are on the same device.
+This only works if the browser and the <Term name="docker" /> <Term name="container">containers</Term> are on the same device.
 </Callout>
 </Tab>
 
@@ -40,7 +40,7 @@ This only works if the browser and the Docker containers are on the same device.
 
 ### Remote server
 
-If CodeZero runs on a server in your network, use the server's IP address:
+If CodeZero runs on a server in your network, use the server's <Term name="IP address" />:
 
 ```text
 http://192.168.2.105
@@ -48,7 +48,7 @@ http://192.168.2.105
 
 1. Find your server's IP address (on a Linux server: run `ip addr` and copy the address).
 2. Replace `192.168.2.105` with that address.
-3. Make sure port `80` is open in the server's firewall.
+3. Make sure <Term name="port" /> `80` is open in the server's <Term name="firewall" />.
 
 </Tab>
 </Tabs>
@@ -78,7 +78,7 @@ INITIAL_ROOT_PASSWORD=tutorials
 </Tab>
 <Tab value="Manual install">
 
-Use the `INITIAL_ROOT_MAIL` and `INITIAL_ROOT_PASSWORD` you set in your `.env` file:
+Use the `INITIAL_ROOT_MAIL` and `INITIAL_ROOT_PASSWORD` you set in your <Term name=".env">`.env`</Term> file:
 
 ```bash title=".env"
 # IDE config
