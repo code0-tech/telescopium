@@ -17,7 +17,6 @@ import {
     IconShieldCog,
     IconShieldPlus,
     IconShieldX,
-    IconTerminal2,
     IconTimeline,
     IconTrash,
     IconTrashX,
@@ -31,20 +30,24 @@ import {
 {/* Keep `href` as the first prop of each Card: the link checker (lychee) stops reading a Card at the */}
 {/* nested <Icon /> tag, so links placed after `icon` would never be checked. */}
 
-## Getting started
+<Callout type="info">
+  CodeZero isn't installed yet? Start with the [Installation](../install/index.mdx) guide.
+</Callout>
+
+## First steps
 
 <Cards>
-    <Card
-        href="./quick_cli_install"
-        icon={<IconTerminal2 />}
-        title="CLI install"
-        description="Install CodeZero with the setup wizard in your terminal and log in for the first time."
-    />
     <Card
         href="./quick_how-to-login"
         icon={<IconLogin />}
         title="Logging in"
         description="Open the IDE and sign in with the credentials from your installation."
+    />
+    <Card
+        href="./quick_first_personal_project"
+        icon={<IconUserCircle />}
+        title="Creating a personal project"
+        description="Set up a private sandbox project in your personal workspace."
     />
     <Card
         href="./quick_finding_account_settings"
@@ -63,6 +66,17 @@ import {
         title="Creating a workspace"
         description="Create a workspace for your team or company to organize projects and members."
     />
+    <Card
+        href="./quick_checking_your_usage"
+        icon={<IconGauge />}
+        title="Checking your usage"
+        description="See how many workflow executions and AI tokens your workspace has left."
+    />
+</Cards>
+
+## Members & roles
+
+<Cards>
     <Card
         href="./quick_adding_a_member"
         icon={<IconUserPlus />}
@@ -99,12 +113,6 @@ import {
         title="Removing a member"
         description="Remove a member from a workspace."
     />
-    <Card
-        href="./quick_checking_your_usage"
-        icon={<IconGauge />}
-        title="Checking your usage"
-        description="See how many workflow executions and AI tokens your workspace has left."
-    />
 </Cards>
 
 ## Projects
@@ -115,12 +123,6 @@ import {
         icon={<IconFolderPlus />}
         title="Creating a project"
         description="Add a project to a workspace to group your flows, modules and runtimes."
-    />
-    <Card
-        href="./quick_first_personal_project"
-        icon={<IconUserCircle />}
-        title="Creating a personal project"
-        description="Set up a private sandbox project in your personal workspace."
     />
     <Card
         href="./quick_changing_project_settings"
