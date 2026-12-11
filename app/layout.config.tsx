@@ -10,10 +10,10 @@ import type {BaseLayoutProps} from 'fumadocs-ui/layouts/shared';
 export const baseOptions: BaseLayoutProps = {
     nav: {
         title: (
-            <>
-                <img src={`${process.env.BASE_PATH || ""}/Logo.svg`} alt={"Code0 Logo"} width={16}/>
-                CodeZero
-            </>
+            <span role="img" aria-label="CodeZero" className="block h-[18px] aspect-[71.37/14.1] bg-current" style={{
+                mask: `url(${process.env.BASE_PATH || ""}/codeZeroLogo.svg) no-repeat center / contain`,
+                WebkitMask: `url(${process.env.BASE_PATH || ""}/codeZeroLogo.svg) no-repeat center / contain`,
+            }}/>
         ),
     },
     links: [],
