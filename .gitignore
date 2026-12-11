@@ -3,6 +3,8 @@ content/*
 !content/code0
 !content/general
 !content/meta.json
+# local component examples
+/content/general/component-examples.mdx
 
 # deps
 /node_modules
