@@ -6,8 +6,8 @@ icon: IconRoute
 import { Callout } from 'fumadocs-ui/components/callout';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-Flows are the automations you build in CodeZero. Each flow starts with a trigger and then runs the nodes connected to it.
-In this guide we'll build a small REST endpoint: a flow that answers a `GET` request to `/ping` with the text `pong`.
+Flows are the automations you build in CodeZero. Each flow starts with a <Term name="trigger" /> and then runs the <Term name="node">nodes</Term> connected to it.
+In this guide we'll build a small REST <Term name="endpoint" />: a flow that answers a `GET` request to `/ping` with the text `pong`.
 
 <Callout type="info">
   **Prerequisite:** You have a project to build the flow in. If you don't have one yet, follow the [Creating a project](./quick_creating_a_project.mdx) tutorial first.
@@ -37,7 +37,7 @@ In the **Explorer** on the left, click **Create workflow**.
 
 ![CodeZero](../../../public/tutorials/quick-creating-a-flow/cZ_03_clickCreateWorkflow.png)
 
-Choose the trigger that starts your flow. For a REST endpoint, select **Webhook**.
+Choose the trigger that starts your flow. For a REST endpoint, select <Term name="webhook">**Webhook**</Term>.
 
 ![CodeZero](../../../public/tutorials/quick-creating-a-flow/cZ_04_selectWebhookTrigger.png)
 
@@ -151,7 +151,7 @@ Click **Unsaved. Save now** at the top of the editor to save your flow.
 
 ## Set the project slug
 
-The project slug is part of the URL of your endpoint, so give it a readable value.
+The project <Term name="slug" /> is part of the URL of your endpoint, so give it a readable value.
 Click on the project name at the bottom left of the sidebar to open the project menu.
 
 ![CodeZero](../../../public/tutorials/quick-creating-a-flow/cZ_21_openProjectMenu.png)
