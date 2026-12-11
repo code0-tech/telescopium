@@ -1,6 +1,6 @@
 "use client";
-import React, {useState} from "react";
-import {IconBrandGithub, IconCheck, IconCopy, IconGitCommit, IconHash} from "@tabler/icons-react";
+import React, { useState } from "react";
+import { IconBrandGithub, IconCheck, IconCopy, IconGitCommit, IconHash } from "@tabler/icons-react";
 
 export interface ReleaseInfoProps {
     version: string
@@ -12,7 +12,7 @@ const chip =
     "inline-flex items-center gap-1.5 rounded-md border border-fd-border bg-fd-card px-2 py-1 " +
     "font-mono text-xs text-fd-muted-foreground";
 
-const ReleaseInfo: React.FC<ReleaseInfoProps> = ({version}) => {
+const ReleaseInfo: React.FC<ReleaseInfoProps> = ({ version }) => {
     const [copied, setCopied] = useState(false);
     const canary = CANARY.exec(version);
     const url = `https://github.com/code0-tech/codezero/releases/tag/${encodeURIComponent(version)}`;
@@ -31,23 +31,23 @@ const ReleaseInfo: React.FC<ReleaseInfoProps> = ({version}) => {
                         Canary
                     </span>
                     <span className={chip} title="Build number">
-                        <IconHash size={14}/>{canary[2]}
+                        <IconHash size={14} />{canary[2]}
                     </span>
                     <span className={chip} title={`Commit ${canary[3]}`}>
-                        <IconGitCommit size={14}/>{canary[3].slice(0, 7)}
+                        <IconGitCommit size={14} />{canary[3].slice(0, 7)}
                     </span>
                 </>
             ) : (
                 <span className={chip}>{version}</span>
             )}
             <button type="button" onClick={copy} className={`${chip} transition-colors hover:text-fd-foreground`}
-                    title="Copy the full version, e.g. for the setup wizard">
-                {copied ? <IconCheck size={14}/> : <IconCopy size={14}/>}
+                title="Copy the full version, e.g. for the setup wizard">
+                {copied ? <IconCheck size={14} /> : <IconCopy size={14} />}
                 {copied ? "Copied" : "Copy version"}
             </button>
             <a href={url} target="_blank" rel="noreferrer"
-               className={`${chip} font-sans transition-colors hover:text-fd-foreground`}>
-                <IconBrandGithub size={14}/>Release on GitHub
+                className={`${chip} font-sans transition-colors hover:text-fd-foreground`}>
+                <IconBrandGithub size={14} />Release on GitHub
             </a>
         </div>
     );
