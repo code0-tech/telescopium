@@ -48,10 +48,16 @@ To turn the AI features off again, remove the profile. To switch Velorum off whi
 
 These values configure the Velorum service itself. The defaults work as they are:
 
-- `VELORUM_HOST`: the host name the backend reaches Velorum at. Defaults to the `velorum` container.
-- `VELORUM_PORT`: the gRPC port Velorum listens on (default `50051`).
-- `VELORUM_JWT_SECRET`: secret used to sign Velorum's tokens. The wizard generates it; in the manual install,
-  replace the example value with a random one (`openssl rand -hex 16`).
+<EnvTable>
+  <EnvVar name="VELORUM_HOST" default="velorum">
+    The host name the backend reaches Velorum at. Defaults to the `velorum` container.
+  </EnvVar>
+  <EnvVar name="VELORUM_PORT" default="50051">The gRPC port Velorum listens on.</EnvVar>
+  <EnvVar name="VELORUM_JWT_SECRET" secret>
+    Secret used to sign Velorum's tokens. The wizard generates it; in the manual install, replace the example value
+    with a random one (`openssl rand -hex 16`).
+  </EnvVar>
+</EnvTable>
 
 </Step>
 <Step>
@@ -83,7 +89,7 @@ VELORUM_MODEL_GPT5_TOKEN_COST=1
 | `CAPABILITIES` | Comma-separated list of what the model can do, e.g. `explain`, `generate` |
 | `API` | Optional. Base URL of the provider, if it isn't the default one |
 | `PROVIDER` | Provider and model in the format Velorum expects, e.g. `openai/gpt-5` or `openrouter/openai/gpt-5` |
-| `AUTH` | API key used to call the provider |
+| `AUTH` | API key used to call the provider <Badge variant="secret" /> |
 | `TOKEN_COST` | Multiplier applied to the token usage of this model |
 
 <Callout type="warn">

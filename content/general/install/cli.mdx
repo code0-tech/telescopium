@@ -9,7 +9,7 @@ import { Callout } from 'fumadocs-ui/components/callout';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 The CodeZero setup wizard installs CodeZero for you. It asks a few questions in the terminal, generates all
-secrets and the configuration, and then starts CodeZero. You don't need to clone a repository or edit an `.env`
+<Term name="secret">secrets</Term> and the configuration, and then starts CodeZero. You don't need to clone a repository or edit an <Term name=".env">`.env`</Term>
 file by hand.
 In this guide we'll download the wizard, run it, and log in to the freshly installed IDE.
 
@@ -173,8 +173,8 @@ Enter a password and press **Enter**. The password isn't shown while you type.
 
 The profiles decide which parts of CodeZero are started:
 
-- **ide**: the IDE you build your flows in
-- **runtime**: the runtime that executes your flows
+- **ide**: the IDE you build your <Term name="flow">flows</Term> in
+- **runtime**: the <Term name="runtime" /> that executes your flows
 - **ai**: the AI orchestrator for CodeZero's AI features
 
 Move with the **arrow keys**, select or deselect with **Space**, and confirm with **Enter**. In this guide we
@@ -193,7 +193,7 @@ Choose the registry the CodeZero images are downloaded from. We keep **github**.
 
 ![CodeZero](../../../public/install/cli/cZ_17_chooseRegistry.png)
 
-Choose the edition. We use the **Community Edition (ce)**.
+Choose the edition. We use the **Community Edition (ce)** <Badge variant="ce" />.
 
 ![CodeZero](../../../public/install/cli/cZ_18_chooseEdition.png)
 
@@ -201,7 +201,7 @@ Enter the version you copied in the [Choose a version](#choose-a-version) step a
 
 ![CodeZero](../../../public/install/cli/cZ_19_enterVersion.png)
 
-The wizard suggests a matching version for the built-in actions (rest-action, cron-action). Press **Enter** to
+The wizard suggests a matching version for the built-in <Term name="action">actions</Term> (rest-action, cron-action). Press **Enter** to
 use it.
 
 ![CodeZero](../../../public/install/cli/cZ_20_actionsVersion.png)
@@ -217,6 +217,19 @@ few minutes.
 
 ![CodeZero](../../../public/install/cli/cZ_21_setupRunning.png)
 
+Afterwards your folder looks like this. Keep `.codezero/` safe: it holds all your secrets.
+
+<Files>
+  <Folder name="codezero" defaultOpen>
+    <File name="codezero" />
+    <File name="codezero-linux-x86_64.tar.gz" />
+    <Folder name=".codezero" defaultOpen>
+      <File name=".env" />
+      <File name="docker-compose.yml" />
+    </Folder>
+  </Folder>
+</Files>
+
 When **CodeZero is ready** appears, the installation is done. The wizard shows the address of your IDE.
 
 ![CodeZero](../../../public/install/cli/cZ_22_codezeroReady.png)
@@ -226,7 +239,7 @@ When **CodeZero is ready** appears, the installation is done. The wizard shows t
 
 ## Log in
 
-Open the address in your browser. If CodeZero runs on another machine, use that machine's IP address instead of
+Open the address in your browser. If CodeZero runs on another machine, use that machine's <Term name="IP address" /> instead of
 `localhost`.
 
 Enter the email of the admin account.
@@ -261,22 +274,28 @@ Click the **Application Settings** icon in the sidebar on the left.
 
 Run these commands in the folder that contains `.codezero/`, the folder you ran `./codezero setup` in:
 
-| Command | What it does |
-| --- | --- |
-| `./codezero status` | Shows the state of every CodeZero service |
-| `./codezero logs [service] [-f]` | Shows the logs of one service, or of all of them. `-f` keeps following them |
-| `./codezero stop` | Stops CodeZero |
-| `./codezero start` | Starts CodeZero again |
-| `./codezero configure` | Runs the wizard again with your current answers filled in. Your secrets are kept |
-| `./codezero plugin ls` | Lists the available actions and the ones you installed |
-| `./codezero plugin install <name>` | Installs an action, e.g. `./codezero plugin install gls-action` |
-
-To install a newer CodeZero version, see [Updating](./updating.mdx).
-
-<Callout type="warn">
-  `./codezero reset` deletes `.codezero/` with all its secrets and runs the setup from scratch. Use
-  `./codezero configure` if you only want to change something.
-</Callout>
+<CommandList>
+  <Command name="./codezero status">Shows the state of every CodeZero service.</Command>
+  <Command name="./codezero logs [service] [-f]">
+    Shows the logs of one service, or of all of them. `-f` keeps following them.
+  </Command>
+  <Command name="./codezero stop">Stops CodeZero.</Command>
+  <Command name="./codezero start">Starts CodeZero again.</Command>
+  <Command name="./codezero configure">
+    Runs the wizard again with your current answers filled in. Your secrets are kept.
+  </Command>
+  <Command name="./codezero plugin ls">Lists the available actions and the ones you installed.</Command>
+  <Command name="./codezero plugin install <name>">
+    Installs an action, e.g. `./codezero plugin install gls-action`.
+  </Command>
+  <Command name="./codezero --upgrade --tag <version>" badges={["experimental"]}>
+    Moves the installation to another version. See [Updating](./updating.mdx).
+  </Command>
+  <Command name="./codezero reset" badges={["destructive"]}>
+    Deletes `.codezero/` with all its secrets and runs the setup from scratch. Use `./codezero configure` if you
+    only want to change something.
+  </Command>
+</CommandList>
 
 ---
 

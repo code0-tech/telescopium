@@ -7,7 +7,7 @@ icon: IconTool
 import { Callout } from 'fumadocs-ui/components/callout';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-In the manual install you clone a CodeZero release, edit its `.env` file yourself and start it with Docker Compose.
+In the manual install you clone a CodeZero release, edit its `.env` file yourself and start it with <Term name="docker compose">Docker Compose</Term>.
 Choose this if you want full control over the configuration. Otherwise the [CLI install](./cli.mdx) is quicker:
 it does all of these steps for you.
 
@@ -79,7 +79,7 @@ IMAGE_EDITION=ce
 
 ## Replace the secrets
 
-The `.env` file contains example secrets so you can try CodeZero locally. **Replace them before anyone else can
+The `.env` file contains example <Term name="secret">secrets</Term> so you can try CodeZero locally. **Replace them before anyone else can
 reach your instance.** Generate a new random value for each of them, for example with:
 
 ```bash
@@ -105,7 +105,7 @@ VELORUM_JWT_SECRET=088cfc7a7fc2b07696d8ee5e1ea9d642
   with the old keys can't be read any more.
 </Callout>
 
-The runtime tokens (`INITIAL_RUNTIME_TOKEN`, `AQUILA_BACKEND_TOKEN`, `TAURUS_AQUILA_TOKEN`,
+The <Term name="runtime" /> tokens (`INITIAL_RUNTIME_TOKEN`, `AQUILA_BACKEND_TOKEN`, `TAURUS_AQUILA_TOKEN`,
 `AQUILA_ACTION_REST_TOKEN`, `AQUILA_ACTION_CRON_TOKEN`) should be changed too. `INITIAL_RUNTIME_TOKEN` and
 `AQUILA_BACKEND_TOKEN` must have the same value, so the runtime can connect right away.
 
@@ -136,11 +136,13 @@ account from your `.env`. The [Logging in](../tutorials/quick_how-to-login.mdx) 
 
 Run these commands in the `codezero/docker-compose/` folder:
 
-| Command | What it does |
-| --- | --- |
-| `docker compose ps` | Shows the state of every service |
-| `docker compose logs [service] [-f]` | Shows the logs of one service, or of all of them. `-f` keeps following them |
-| `docker compose stop` | Stops CodeZero |
-| `docker compose up -d` | Starts CodeZero, and applies changes you made to `.env` |
+<CommandList>
+  <Command name="docker compose ps">Shows the state of every service.</Command>
+  <Command name="docker compose logs [service] [-f]">
+    Shows the logs of one service, or of all of them. `-f` keeps following them.
+  </Command>
+  <Command name="docker compose stop">Stops CodeZero.</Command>
+  <Command name="docker compose up -d">Starts CodeZero, and applies changes you made to `.env`.</Command>
+</CommandList>
 
 To install a newer version, see [Updating](./updating.mdx).

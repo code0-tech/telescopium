@@ -15,11 +15,11 @@ import {
     IconTool,
 } from '@tabler/icons-react';
 
-CodeZero runs as a set of Docker containers: the IDE, its backend, a database and the runtime that executes your
+CodeZero runs as a set of <Term name="docker" /> <Term name="container">containers</Term>: the IDE, its backend, a database and the runtime that executes your
 flows. You can run all of it on your own computer to try it out, or on a server for your team.
 
 <Callout type="info">
-  CodeZero is in active development and currently ships pre-release (canary) versions. Expect changes between
+  CodeZero is in active development and currently ships pre-release (<Term name="canary" />) versions. Expect changes between
   versions, and check the [Changelog](../changelog.mdx) before you update.
 </Callout>
 
@@ -53,7 +53,7 @@ flows. You can run all of it on your own computer to try it out, or on a server 
 | Configuration | Wizard asks, writes `.codezero/.env` | You edit `.env` by hand |
 | Secrets | Generated for you | You replace the defaults yourself |
 | Day-to-day | `codezero start`, `stop`, `status`, `logs` | `docker compose` commands |
-| Updating | `codezero --upgrade --tag <version>` | Check out the new release, pull the images |
+| Updating | `codezero --upgrade --tag <version>` <Badge variant="experimental" /> | Check out the new release, pull the images |
 
 ## After the installation
 

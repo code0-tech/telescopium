@@ -6,7 +6,7 @@ icon: IconAdjustments
 
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 
-CodeZero is configured with one `.env` file.
+CodeZero is configured with one <Term name=".env">`.env`</Term> file.
 
 ## Where the file is and how to apply changes
 
@@ -39,6 +39,75 @@ docker compose up -d
 
 </Tab>
 </Tabs>
+
+## Most used settings
+
+These are the values you're most likely to change. Search by name, value or service, or show only the secrets you
+have to keep private.
+
+<EnvTable>
+  <EnvVar name="HOSTNAME" default="localhost">The host name the IDE is reachable at.</EnvVar>
+  <EnvVar name="HTTP_PORT" default="80">HTTP port on the machine.</EnvVar>
+  <EnvVar name="HTTPS_PORT" default="443">HTTPS port on the machine.</EnvVar>
+  <EnvVar name="INITIAL_ROOT_MAIL">Email address of the root administrator you log in with first.</EnvVar>
+  <EnvVar name="INITIAL_ROOT_PASSWORD" secret>Password of the root administrator.</EnvVar>
+  <EnvVar name="COMPOSE_PROFILES">
+    Which parts of CodeZero are started: `ide`, `runtime` and `ide_velorum` (the AI orchestrator, see
+    [AI (Velorum)](./velorum.mdx)).
+  </EnvVar>
+  <EnvVar name="IMAGE_REGISTRY">Registry the CodeZero images are downloaded from.</EnvVar>
+  <EnvVar name="IMAGE_TAG">The CodeZero version that is installed.</EnvVar>
+  <EnvVar name="IMAGE_EDITION" default="ce">`ce` for the Community Edition, `ee` for the Enterprise Edition.</EnvVar>
+  <EnvVar name="ACTION_IMAGE_REGISTRY">
+    Registry the images of the built-in actions are downloaded from.
+  </EnvVar>
+  <EnvVar name="ACTION_IMAGE_TAG">Version of the built-in actions.</EnvVar>
+  <EnvVar name="AQUILA_GRPC_EXTERNAL_PORT" default="8081" services={["aquila"]}>
+    Port the runtime gateway is reachable at from outside.
+  </EnvVar>
+  <EnvVar name="INITIAL_RUNTIME_TOKEN" secret>
+    Runtime token the backend accepts from the start. Give it the same value as `AQUILA_BACKEND_TOKEN`, so the
+    runtime connects right away.
+  </EnvVar>
+  <EnvVar name="AQUILA_BACKEND_TOKEN" secret services={["aquila"]}>
+    Token the runtime gateway connects to the backend with, see [Connecting runtimes](./runtimes.mdx).
+  </EnvVar>
+  <EnvVar name="TAURUS_AQUILA_TOKEN" secret services={["taurus", "aquila"]}>
+    Token the execution engine connects to the runtime gateway with.
+  </EnvVar>
+  <EnvVar name="AQUILA_ACTION_REST_TOKEN" secret services={["aquila"]}>
+    Token of the built-in REST action.
+  </EnvVar>
+  <EnvVar name="AQUILA_ACTION_CRON_TOKEN" secret services={["aquila"]}>
+    Token of the built-in cron action.
+  </EnvVar>
+  <EnvVar name="SAGITTARIUS_DB_ENCRYPTION_PRIMARY_KEY" secret services={["sagittarius"]}>
+    Database encryption key. Set it before the first start and don't change it afterwards.
+  </EnvVar>
+  <EnvVar name="SAGITTARIUS_DB_ENCRYPTION_DETERMINISTIC_KEY" secret services={["sagittarius"]}>
+    Database encryption key. Set it before the first start and don't change it afterwards.
+  </EnvVar>
+  <EnvVar name="SAGITTARIUS_DB_ENCRYPTION_KEY_DERIVATION_SALT" secret services={["sagittarius"]}>
+    Database encryption salt. Set it before the first start and don't change it afterwards.
+  </EnvVar>
+  <EnvVar name="SAGITTARIUS_RAILS_SECRET_KEY_BASE" secret services={["sagittarius"]}>
+    Secret key base of the backend.
+  </EnvVar>
+  <EnvVar name="SAGITTARIUS_GATEWAY_JWT_SECRET" secret services={["sagittarius"]}>
+    Secret the backend gateway signs its tokens with.
+  </EnvVar>
+  <EnvVar name="VELORUM_ENABLED" services={["velorum"]}>
+    Set to `false` to switch Velorum off while its profile stays active.
+  </EnvVar>
+  <EnvVar name="VELORUM_HOST" default="velorum" services={["velorum"]}>
+    Host name the backend reaches Velorum at.
+  </EnvVar>
+  <EnvVar name="VELORUM_PORT" default="50051" services={["velorum"]}>gRPC port Velorum listens on.</EnvVar>
+  <EnvVar name="VELORUM_JWT_SECRET" secret services={["velorum"]}>Secret Velorum signs its tokens with.</EnvVar>
+</EnvTable>
+
+The wizard generates every secret for you. In the manual install, replace the example values, see
+[Replace the secrets](./manual.mdx#replace-the-secrets).
 
 ## All settings
 
