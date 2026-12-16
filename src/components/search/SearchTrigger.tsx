@@ -23,7 +23,9 @@ export function FullSearchTrigger({ hideIfDisabled, className }: { hideIfDisable
             aria-label="Open Search"
             placeholder="Search"
             className={`search-trigger cursor-pointer ${className ?? ""}`}
-            onClick={open}
+            // Pictor renders the icon and the shortcut keys beside the input, so clicks on them never reach the
+            // input. The whole field opens search; keyboard activation stays on the focusable input.
+            wrapperComponent={{ onClick: open, className: "search-trigger__wrapper" }}
             onKeyDown={onKeyDown}
             left={<IconSearch size={13} />}
             leftType="icon"

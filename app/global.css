@@ -46,7 +46,7 @@ html .flex {
     display: revert-layer;
 }
 
-/* Cygnus is dark only, so the docs are too (the theme is forced to dark in app/provider.tsx). */
+/* The root layout sets the same fixed dark theme as Cygnus. */
 :root,
 .dark {
     --color-fd-background: var(--bg-primary);
@@ -184,8 +184,9 @@ html .flex {
  * Search field, search dialog, section select and the collapsed sidebar toolbar are real Pictor components
  * (src/components/search, src/components/sidebar). The rules below only fit them into the fumadocs layout.
  */
-.search-trigger,
-.search-trigger input {
+/* The whole field opens search (wrapperComponent in SearchTrigger.tsx), including the icon and the shortcut keys. */
+.search-trigger__wrapper,
+.search-trigger__wrapper * {
     cursor: pointer;
 }
 
@@ -222,25 +223,42 @@ html .flex {
     font-size: 0.8125rem;
 }
 
+/* Capped to the room Radix measured next to the trigger, so the viewport scrolls and the last section stays reachable
+   in short windows. */
 .section-select__content {
     width: var(--radix-select-trigger-width);
+    max-height: var(--radix-select-content-available-height);
 }
 
 /* Search dialog: wider than Pictor's 490px default and anchored near the top, so a growing result list does not move
    the input. Pictor's CSS is unlayered, hence plain selectors with the extra class. */
 .dialog__content.search-dialog {
+    --search-dialog-top: 12vh;
+    --search-dialog-padding: 1rem;
+    --search-dialog-gap: 0.563rem;
+    /* Search field: 30px slot plus Pictor's 0.14075rem margin above and below, rounded up. */
+    --search-input-height: 2.25rem;
     display: flex;
     flex-direction: column;
-    gap: 0.563rem;
+    gap: var(--search-dialog-gap);
     width: min(640px, calc(100% - 2rem));
     max-width: none;
-    top: 12vh;
+    top: var(--search-dialog-top);
     bottom: auto;
 }
 
-/* fumadocs' result list inside the Pictor dialog: no own padding, items like Pictor's command__item. */
+/* fumadocs' result list inside the Pictor dialog: no own padding, items like Pictor's command__item. Its 460px cap
+   is limited to the room left below the input (dialog padding and a 1rem gap to the window edge included), so the
+   last result can always be scrolled into view. */
 .search-dialog [data-empty] > div {
     padding: 0;
+    max-height: min(
+        460px,
+        calc(
+            100dvh - var(--search-dialog-top) - 2 * var(--search-dialog-padding) - var(--search-dialog-gap) -
+                var(--search-input-height) - 1rem
+        )
+    );
 }
 
 .search-dialog [data-empty='true'] {
@@ -299,6 +317,14 @@ html .flex {
     inset-inline-start: 1rem;
     z-index: 10;
     transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+/* Keep the fixed toolbar clear of the article, including while scrolling.
+   Fumadocs sets the collapsed grid column to zero inline. */
+@media (min-width: 768px) {
+    #nd-docs-layout[data-sidebar-collapsed='true'] {
+        --fd-sidebar-col: 7rem !important;
+    }
 }
 
 @media (max-width: 767px) {

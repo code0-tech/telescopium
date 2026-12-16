@@ -8,6 +8,7 @@ import type {ComponentProps, FC} from 'react';
 import {createGenerator} from "fumadocs-typescript";
 import FunctionCard from "@/src/components/FunctionCard";
 import {Mermaid} from "@/src/components/Mermaid";
+import {stripTocLinks} from "@/lib/toc";
 
 export default async function Page(props: {
     params: Promise<{ slug?: string[] }>;
@@ -19,7 +20,7 @@ export default async function Page(props: {
     const MDXContent = page.data.body;
 
     return (
-        <DocsPage toc={page.data.toc} full={page.data.full} tableOfContent={{
+        <DocsPage toc={stripTocLinks(page.data.toc)} full={page.data.full} tableOfContent={{
             style: 'clerk',
             single: false,
         }}>

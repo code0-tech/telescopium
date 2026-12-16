@@ -1,6 +1,6 @@
 "use client"
 
-import { Button, Dialog, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogTitle, TextInput } from "@code0-tech/pictor"
+import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogTitle, TextInput } from "@code0-tech/pictor"
 import { IconSearch } from "@tabler/icons-react"
 import { SearchDialog as FumadocsSearchDialog, SearchDialogList, useSearch } from "fumadocs-ui/components/dialog/search"
 import type { SharedProps } from "fumadocs-ui/contexts/search"
@@ -41,8 +41,10 @@ export function SearchDialog({ open, onOpenChange, api, delayMs }: SharedProps &
             <FumadocsSearchDialog open={open} onOpenChange={onOpenChange} search={search} onSearchChange={setSearch} isLoading={query.isLoading}>
                 <DialogPortal>
                     <DialogOverlay />
-                    <DialogContent className="search-dialog" aria-describedby={undefined}>
+                    <DialogContent className="search-dialog">
                         <DialogTitle className="sr-only">Search</DialogTitle>
+                        {/* Pictor drops an explicit aria-describedby={undefined}, so the dialog gets a real description. */}
+                        <DialogDescription className="sr-only">Search the documentation</DialogDescription>
                         <SearchInput />
                         <SearchDialogList items={query.data !== "empty" ? query.data : null} />
                     </DialogContent>

@@ -3,13 +3,16 @@
 import { DocsLayout } from "fumadocs-ui/layouts/docs"
 import { SidebarProvider, SidebarTrigger, useSidebar } from "fumadocs-ui/layouts/docs/slots/sidebar"
 import type * as PageTree from "fumadocs-core/page-tree"
-import type { ReactNode } from "react"
-import { baseOptions } from "@/app/layout.config"
+import { type ReactNode, useMemo } from "react"
+import { createBaseOptions } from "@/app/layout.config"
 import { FullSearchTrigger, SearchTrigger } from "@/src/components/search/SearchTrigger"
 import { SectionSelect } from "@/src/components/sidebar/SectionSelect"
 import { Sidebar } from "@/src/components/sidebar/Sidebar"
 
-export function DocsShell({ tree, children }: { tree: PageTree.Root; children: ReactNode }) {
+/** `logoSrc` is resolved on the server: BASE_PATH (preview job path) is not available on the client. */
+export function DocsShell({ tree, logoSrc, children }: { tree: PageTree.Root; logoSrc: string; children: ReactNode }) {
+    const baseOptions = useMemo(() => createBaseOptions(logoSrc), [logoSrc])
+
     return (
         <DocsLayout
             tree={tree}

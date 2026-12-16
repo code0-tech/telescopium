@@ -4,6 +4,7 @@ import {Inter} from 'next/font/google';
 import type {ReactNode} from 'react';
 import {source} from "@/lib/source";
 import {DocsShell} from "@/src/components/layout/DocsShell";
+import {getLogoSrc} from "@/app/layout.config";
 
 const inter = Inter({
     weight: ['400', '600'],
@@ -22,7 +23,7 @@ export default function Layout({children}: { children: ReactNode }) {
                 api: `${process.env.BASE_PATH || ''}/api/search`,
             },
         }}>
-            <DocsShell tree={source.pageTree}>
+            <DocsShell tree={source.pageTree} logoSrc={getLogoSrc()}>
                 {children}
             </DocsShell>
         </RootProvider>
