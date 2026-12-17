@@ -34,7 +34,7 @@ function useArtifactRouter(): ReturnType<typeof useRouter> {
 
 function ArtifactLink({href, prefetch, ...props}: AnchorHTMLAttributes<HTMLAnchorElement> & {prefetch?: boolean}) {
     if (!href || href.startsWith("http")) return <a {...props} href={href}/>;
-    return <Link {...props} href={addIndexHtml(href)}/>;
+    return <Link {...props} href={addIndexHtml(href)} prefetch={false}/>;
 }
 
 export function RootProvider({children, dir, theme, search, i18n}: RootProviderProps) {
