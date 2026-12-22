@@ -612,3 +612,11 @@ body:has(#nd-sidebar[data-hovered='true']) .sidebar-toolbar {
         transition-duration: 0s !important;
     }
 }
+
+:is(#nd-sidebar, #nd-sidebar-mobile) [class~='before:start-2.5'] p {
+    padding-inline-start: 1.5rem !important;
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--color-fd-muted-foreground);
+}

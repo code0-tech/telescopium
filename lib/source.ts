@@ -13,5 +13,19 @@ export const source = loader({
         if (tablerName in tablerIcons) {
             return createElement(tablerIcons[tablerName as keyof typeof tablerIcons] as any);
         }
-    }
+    },
+    pageTree: {
+        transformers: [{
+            folder(node, folderPath) {
+                if (!node.root) return node;
+                const indexFile = new RegExp(`^${folderPath}/index\\.mdx?$`);
+                node.children = node.children.map((child) =>
+                    child.type === 'page' && child.name === node.name && child.$ref?.file && indexFile.test(child.$ref.file)
+                        ? {...child, name: 'Overview'}
+                        : child,
+                );
+                return node;
+            },
+        }],
+    },
 });
