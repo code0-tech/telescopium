@@ -7,6 +7,7 @@ icon: IconTerminal2
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import { Callout } from 'fumadocs-ui/components/callout';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 
 The CodeZero setup wizard installs CodeZero for you. It asks a few questions in the terminal, generates all
 <Term name="secret">secrets</Term> and the configuration, and then starts CodeZero. You don't need to clone a repository or edit an <Term name=".env">`.env`</Term>
@@ -107,10 +108,21 @@ codezero  codezero-linux-x86_64.tar.gz
 
 ## Choose a version
 
-The setup wizard currently needs a specific CodeZero version, so look it up before you start. Open the
-[CodeZero organization](https://github.com/code0-tech) on GitHub (on a headless server, do this in the browser on
-any other computer) and click the **codezero** repository under
-**Pinned**.
+The setup wizard currently needs a specific CodeZero version. Use the newest release of the **codezero**
+repository: the name of its tag, for example `0.0.0-canary-2885595538-72f0dc6…`, is the version you enter in the
+wizard.
+
+<Tabs groupId="install-target" items={['Desktop', 'Server (headless)']}>
+<Tab value="Desktop">
+
+Open the [releases of the codezero repository](https://github.com/code0-tech/codezero/releases). The newest
+release is at the top: copy its tag name.
+
+<Accordions type="single">
+<Accordion title="Step by step with screenshots">
+
+Open the [CodeZero organization](https://github.com/code0-tech) on GitHub and click the **codezero** repository
+under **Pinned**.
 
 ![CodeZero](../../../public/install/cli/cZ_07_openCodezeroRepo.png)
 
@@ -122,10 +134,31 @@ The newest version is at the top. Click it to open its release.
 
 ![CodeZero](../../../public/install/cli/cZ_09_openNewestTag.png)
 
-**Versions of each component** lists what this release contains. Copy the **config-generator** version: that's
-the version you enter in the wizard.
+**Versions of each component** lists what this release contains. The **config-generator** version is the same as
+the tag name: copy it.
 
 ![CodeZero](../../../public/install/cli/cZ_10_copyVersion.png)
+
+</Accordion>
+</Accordions>
+
+</Tab>
+<Tab value="Server (headless)">
+
+Print the tag of the newest release:
+
+```bash
+curl -s "https://api.github.com/repos/code0-tech/codezero/releases?per_page=1" | grep -m1 '"tag_name"'
+```
+
+```text title="Output"
+"tag_name": "0.0.0-canary-2885595538-72f0dc618abbcf0b503501260443e44fcbcf7be1",
+```
+
+Copy the value between the quotes after `tag_name`.
+
+</Tab>
+</Tabs>
 
 </Step>
 <Step>
