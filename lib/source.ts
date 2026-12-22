@@ -18,9 +18,9 @@ export const source = loader({
         transformers: [{
             folder(node, folderPath) {
                 if (!node.root) return node;
-                const indexFile = new RegExp(`^${folderPath}/index\\.mdx?$`);
+                const indexFiles = [`${folderPath}/index.mdx`, `${folderPath}/index.md`];
                 node.children = node.children.map((child) =>
-                    child.type === 'page' && child.name === node.name && child.$ref?.file && indexFile.test(child.$ref.file)
+                    child.type === 'page' && child.name === node.name && indexFiles.includes(child.$ref?.file ?? '')
                         ? {...child, name: 'Overview'}
                         : child,
                 );
