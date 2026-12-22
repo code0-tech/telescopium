@@ -1,16 +1,17 @@
 ---
 title: Changelog
+description: What changed in each CodeZero release.
 icon: IconRestore
 ---
-
-<!-- rumdl-configure-file { "MD013": { "headings": false } } -->
 
 All notable changes to the CodeZero software will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## Unreleased
 
-## [[0.0.0-canary-2651542634-50d3520bc2ff01a6c1d022ed69a48417bbd4259d]](https://github.com/code0-tech/codezero/releases/tag/0.0.0-canary-2651542634-50d3520bc2ff01a6c1d022ed69a48417bbd4259d) - 2026-07-04
+## July 4, 2026
+
+<ReleaseInfo version="0.0.0-canary-2651542634-50d3520bc2ff01a6c1d022ed69a48417bbd4259d" />
 
 ### Added
 
@@ -18,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Query to fetch all available AI models via Velorum gRPC: [#1013](https://github.com/code0-tech/sagittarius/issues/1013)
 - Typed response for AI Subscription Flow: [#1049](https://github.com/code0-tech/sagittarius/issues/1049)
 - New module structure — flow types, functions and data types are now retrieved and linked per module: [#934](https://github.com/code0-tech/sagittarius/issues/934)
-- Mutatable module configurations linked to NamespaceProjectRuntimeAssignment, exposed via GraphQL: [#983](https://github.com/code0-tech/sagittarius/issues/983)
+- Mutable module configurations linked to NamespaceProjectRuntimeAssignment, exposed via GraphQL: [#983](https://github.com/code0-tech/sagittarius/issues/983)
 - Module update endpoint support in Aquila: [#311](https://github.com/code0-tech/aquila/issues/311)
 - Module properties included in Draco runtime: [#212](https://github.com/code0-tech/draco/issues/212)
 - Module properties included in Taurus: [#186](https://github.com/code0-tech/taurus/issues/186)
@@ -57,14 +58,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Select component in Pictor: [#686](https://github.com/code0-tech/pictor/issues/686)
 - Error feedback strategy for Taurus — standardised error codes and types for denied requests: [#153](https://github.com/code0-tech/taurus/issues/153)
 - External few-shot configuration in Velorum: [#9](https://github.com/code0-tech/velorum/issues/9)
-- Primitive inputs (Boolean, Number, Text textarea) in sculptor: [#198](https://github.com/code0-tech/sculptor/issues/198)
-- Select type input in sculptor: [#199](https://github.com/code0-tech/sculptor/issues/199)
-- Execution results view in sculptor: [#193](https://github.com/code0-tech/sculptor/issues/193)
+- Primitive inputs (Boolean, Number, Text textarea) in Sculptor: [#198](https://github.com/code0-tech/sculptor/issues/198)
+- Select type input in Sculptor: [#199](https://github.com/code0-tech/sculptor/issues/199)
+- Execution results view in Sculptor: [#193](https://github.com/code0-tech/sculptor/issues/193)
 - New suggestion concept — tab system for filtering by type and definition source with search: [#184](https://github.com/code0-tech/sculptor/issues/184)
-- New suggestions for SubFlows in sculptor: [#127](https://github.com/code0-tech/sculptor/issues/127)
-- License management page in sculptor: [#228](https://github.com/code0-tech/sculptor/issues/228)
+- New suggestions for SubFlows in Sculptor: [#127](https://github.com/code0-tech/sculptor/issues/127)
+- License management page in Sculptor: [#228](https://github.com/code0-tech/sculptor/issues/228)
 - Refactored NamespaceLicense for instance-level self-managed EE licensing, with new GraphQL mutations and queries: [#754](https://github.com/code0-tech/sagittarius/issues/754)
-- Definitions received over module layer in sculptor: [#194](https://github.com/code0-tech/sculptor/issues/194)
+- Definitions received over module layer in Sculptor: [#194](https://github.com/code0-tech/sculptor/issues/194)
 
 ### Changed
 
@@ -77,9 +78,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - RuntimeStatusService updated to latest Tucana version: [#970](https://github.com/code0-tech/sagittarius/issues/970)
 - Test executions reworked to match new available interfaces in Tucana: [#285](https://github.com/code0-tech/tucana/issues/285)
 - Interface adjusted to new RuntimeError strategy in Tucana: [#279](https://github.com/code0-tech/tucana/issues/279)
-- JSON input reworked in sculptor: [#200](https://github.com/code0-tech/sculptor/issues/200)
+- JSON input reworked in Sculptor: [#200](https://github.com/code0-tech/sculptor/issues/200)
 - EditorInput reworked in Pictor: [#687](https://github.com/code0-tech/pictor/issues/687)
-- Runtime assignment is now set as primary directly in sculptor: [#190](https://github.com/code0-tech/sculptor/issues/190)
+- Runtime assignment is now set as primary directly in Sculptor: [#190](https://github.com/code0-tech/sculptor/issues/190)
 - Definition folder names updated in Reticulum (cron → draco_cron, rest → draco_rest, standard → taurus): [#653](https://github.com/code0-tech/reticulum/issues/653)
 - Reticulum env updated — root password, provider, default profile and runtime token: [#801](https://github.com/code0-tech/reticulum/issues/801), [#802](https://github.com/code0-tech/reticulum/issues/802), [#803](https://github.com/code0-tech/reticulum/issues/803), [#808](https://github.com/code0-tech/reticulum/issues/808)
 - New db fields for parameters and runtime parameters based on new Tucana version: [#890](https://github.com/code0-tech/sagittarius/issues/890)
@@ -111,7 +112,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Rest Auth Type missing undefined option: [#363](https://github.com/code0-tech/code0-definition/issues/363)
 - JSON conversion of infinite value causing a panic in Rust: [#309](https://github.com/code0-tech/tucana/issues/309)
 
-## [[0.0.0-canary-2479774825-5f30e1cf348478a20d0d708f31e863f5e521b368]](https://github.com/code0-tech/codezero/releases/tag/0.0.0-canary-2479774825-5f30e1cf348478a20d0d708f31e863f5e521b368) - 2026-04-25
+## April 25, 2026
+
+<ReleaseInfo version="0.0.0-canary-2479774825-5f30e1cf348478a20d0d708f31e863f5e521b368" />
 
 ### Added
 
@@ -120,7 +123,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Runtime observability and service endpoints for status and usage reporting: [#94](https://github.com/code0-tech/taurus/issues/94), [#95](https://github.com/code0-tech/taurus/issues/95), [#97](https://github.com/code0-tech/taurus/issues/97)
 - Runtime value handling and helper functions for numbers and digits: [#113](https://github.com/code0-tech/taurus/issues/113), [#118](https://github.com/code0-tech/taurus/issues/118), [#119](https://github.com/code0-tech/taurus/issues/119)
 - Follow-up runtime and integration work around boolean checks and startup inputs: [#120](https://github.com/code0-tech/taurus/issues/120), [#127](https://github.com/code0-tech/draco/issues/127), [#143](https://github.com/code0-tech/tucana/issues/143)
-- Validation edge cases, request flow, and synchronization fixes: [#149](https://github.com/code0-tech/taurus/issues/149), [#151](https://github.com/code0-tech/taurus/issues/151), [#158](https://github.com/code0-tech/taurus/issues/158)
 - Data-model cleanup for references, node parameters, and request payloads: [#162](https://github.com/code0-tech/taurus/issues/162), [#169](https://github.com/code0-tech/sculptor/issues/169), [#196](https://github.com/code0-tech/draco/issues/196)
 - Cross-service runtime integration and status delivery work: [#197](https://github.com/code0-tech/draco/issues/197), [#223](https://github.com/code0-tech/aquila/issues/223), [#224](https://github.com/code0-tech/aquila/issues/224)
 - Sagittarius core runtime updates for disabled flows, missing fields, and validation readiness: [#781](https://github.com/code0-tech/sagittarius/issues/781), [#820](https://github.com/code0-tech/sagittarius/issues/820), [#821](https://github.com/code0-tech/sagittarius/issues/821)
@@ -141,7 +143,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Core compatibility and refactors for sculptor, flow handling, and type updates: [#79](https://github.com/code0-tech/sculptor/issues/79), [#80](https://github.com/code0-tech/sculptor/issues/80), [#81](https://github.com/code0-tech/sculptor/issues/81)
+- Core compatibility and refactors for Sculptor, flow handling, and type updates: [#79](https://github.com/code0-tech/sculptor/issues/79), [#80](https://github.com/code0-tech/sculptor/issues/80), [#81](https://github.com/code0-tech/sculptor/issues/81)
 - Flow and project infrastructure updates around validator replacement and retry behavior: [#116](https://github.com/code0-tech/code0-flow/issues/116), [#123](https://github.com/code0-tech/code0-flow/issues/123), [#251](https://github.com/code0-tech/tucana/issues/251)
 - Versioning and component alignment across definitions, runtime, and UI packages: [#266](https://github.com/code0-tech/code0-definition/issues/266), [#572](https://github.com/code0-tech/reticulum/issues/572), [#599](https://github.com/code0-tech/pictor/issues/599)
 - Dashboard and runtime updates for moved components and newer Sagittarius behavior: [#627](https://github.com/code0-tech/pictor/issues/627), [#640](https://github.com/code0-tech/pictor/issues/640), [#871](https://github.com/code0-tech/sagittarius/issues/871)
@@ -153,6 +155,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Validation edge cases, request flow, and synchronization issues: [#149](https://github.com/code0-tech/taurus/issues/149), [#151](https://github.com/code0-tech/taurus/issues/151), [#158](https://github.com/code0-tech/taurus/issues/158)
 - Validation and suggestion bugs across node parameters, JSON inputs, and node suggestion logic: [#169](https://github.com/code0-tech/sculptor/issues/169), [#147](https://github.com/code0-tech/sculptor/issues/147), [#51](https://github.com/code0-tech/triangulum/issues/51)
 - Suggestion and reference edge cases for nested paths, optional types, and real data fixtures: [#50](https://github.com/code0-tech/triangulum/issues/50), [#15](https://github.com/code0-tech/triangulum/issues/15), [#22](https://github.com/code0-tech/triangulum/issues/22)
 - Definition and parameter fixes for node suggestions, HTTP types, and object access behavior: [#68](https://github.com/code0-tech/triangulum/issues/68), [#276](https://github.com/code0-tech/code0-definition/issues/276), [#275](https://github.com/code0-tech/code0-definition/issues/275)
@@ -177,7 +180,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Missing start node handling for validation service and flow input requirements: [#910](https://github.com/code0-tech/sagittarius/issues/910), [#911](https://github.com/code0-tech/sagittarius/issues/911)
 - Final validation follow-ups for string conversion and reference updates: [#912](https://github.com/code0-tech/sagittarius/issues/912), [#917](https://github.com/code0-tech/sagittarius/issues/917)
 
-## [[0.0.0-canary-2356067148-c06e576791513b10dbcb10aa3b0420b87178a205]](https://github.com/code0-tech/codezero/releases/tag/0.0.0-canary-2356067148-c06e576791513b10dbcb10aa3b0420b87178a205) - 2026-02-28
+## February 28, 2026
+
+<ReleaseInfo version="0.0.0-canary-2356067148-c06e576791513b10dbcb10aa3b0420b87178a205" />
 
 ### Added
 

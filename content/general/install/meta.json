@@ -1,0 +1,13 @@
+{
+  "title": "Installation",
+  "icon": "IconDownload",
+  "defaultOpen": true,
+  "pages": [
+    "cli",
+    "manual",
+    "configuration",
+    "runtimes",
+    "velorum",
+    "updating"
+  ]
+}

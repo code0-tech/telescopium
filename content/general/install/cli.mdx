@@ -1,0 +1,341 @@
+---
+title: CLI install
+description: Install CodeZero with the interactive setup wizard. Recommended for most installations.
+icon: IconTerminal2
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
+
+The CodeZero setup wizard installs CodeZero for you. It asks a few questions in the terminal, generates all
+<Term name="secret">secrets</Term> and the configuration, and then starts CodeZero. You don't need to clone a repository or edit an <Term name=".env">`.env`</Term>
+file by hand.
+In this guide we'll download the wizard, run it, and log in to the freshly installed IDE.
+
+<Callout type="info">
+  **Prerequisite:** Docker with the Compose plugin is installed on the machine you install CodeZero on
+  (`docker compose version` works). See [Requirements](./index.mdx#requirements). The wizard checks this too and
+  tells you what's missing.
+</Callout>
+
+<Steps>
+<Step>
+
+## Download the setup wizard
+
+<Tabs groupId="install-target" items={['Desktop', 'Server (headless)']}>
+<Tab value="Desktop">
+
+Open the [hydra repository](https://github.com/code0-tech/hydra) on GitHub. Under **Releases** on the right,
+click the newest release, marked **Latest**.
+
+![CodeZero](../../../public/install/cli/cZ_01_openLatestRelease.png)
+
+Scroll down to **Assets**. There is one archive per operating system: Linux, macOS (Apple Silicon and Intel)
+and Windows.
+
+![CodeZero](../../../public/install/cli/cZ_02_releaseAssets.png)
+
+Download the one for your system. In this guide we use **codezero-linux-x86_64.tar.gz**.
+
+![CodeZero](../../../public/install/cli/cZ_03_downloadLinuxArchive.png)
+
+</Tab>
+<Tab value="Server (headless)">
+
+Connect to your server (for example with `ssh`), create a folder for CodeZero and download the latest release
+of the setup wizard into it:
+
+```bash
+mkdir codezero && cd codezero
+curl -LO https://github.com/code0-tech/hydra/releases/latest/download/codezero-linux-x86_64.tar.gz
+```
+
+<Callout type="info">
+  The Linux build is for x86_64 (amd64) servers. If `curl` isn't installed, use
+  `wget https://github.com/code0-tech/hydra/releases/latest/download/codezero-linux-x86_64.tar.gz` instead.
+</Callout>
+
+</Tab>
+</Tabs>
+
+</Step>
+<Step>
+
+## Extract the archive
+
+<Tabs groupId="install-target" items={['Desktop', 'Server (headless)']}>
+<Tab value="Desktop">
+
+Open the folder you downloaded the archive to.
+
+![CodeZero](../../../public/install/cli/cZ_04_downloadedArchive.png)
+
+Right-click the archive and choose **Extract** → **Extract here**.
+
+![CodeZero](../../../public/install/cli/cZ_05_extractHere.png)
+
+You now have the **codezero** program next to the archive.
+
+![CodeZero](../../../public/install/cli/cZ_06_extractedBinary.png)
+
+</Tab>
+<Tab value="Server (headless)">
+
+Extract the archive in the same folder:
+
+```bash
+tar -xzf codezero-linux-x86_64.tar.gz
+```
+
+You now have the **codezero** program next to the archive:
+
+```bash
+ls
+```
+
+```text title="Output"
+codezero  codezero-linux-x86_64.tar.gz
+```
+
+</Tab>
+</Tabs>
+
+</Step>
+<Step>
+
+## Choose a version
+
+The setup wizard currently needs a specific CodeZero version. Use the newest release of the **codezero**
+repository: the name of its tag, for example `0.0.0-canary-2885595538-72f0dc6…`, is the version you enter in the
+wizard.
+
+<Tabs groupId="install-target" items={['Desktop', 'Server (headless)']}>
+<Tab value="Desktop">
+
+Open the [releases of the codezero repository](https://github.com/code0-tech/codezero/releases). The newest
+release is at the top: copy its tag name.
+
+<Accordions type="single">
+<Accordion title="Step by step with screenshots">
+
+Open the [CodeZero organization](https://github.com/code0-tech) on GitHub and click the **codezero** repository
+under **Pinned**.
+
+![CodeZero](../../../public/install/cli/cZ_07_openCodezeroRepo.png)
+
+Under **Releases** on the right, click **tags**.
+
+![CodeZero](../../../public/install/cli/cZ_08_openTags.png)
+
+The newest version is at the top. Click it to open its release.
+
+![CodeZero](../../../public/install/cli/cZ_09_openNewestTag.png)
+
+**Versions of each component** lists what this release contains. The **config-generator** version is the same as
+the tag name: copy it.
+
+![CodeZero](../../../public/install/cli/cZ_10_copyVersion.png)
+
+</Accordion>
+</Accordions>
+
+</Tab>
+<Tab value="Server (headless)">
+
+Print the tag of the newest release:
+
+```bash
+curl -s "https://api.github.com/repos/code0-tech/codezero/releases?per_page=1" | grep -m1 '"tag_name"'
+```
+
+```text title="Output"
+"tag_name": "0.0.0-canary-2885595538-72f0dc618abbcf0b503501260443e44fcbcf7be1",
+```
+
+Copy the value between the quotes after `tag_name`.
+
+</Tab>
+</Tabs>
+
+</Step>
+<Step>
+
+## Start the setup
+
+Open a terminal in the folder with the **codezero** program. On a server you are already there.
+
+![CodeZero](../../../public/install/cli/cZ_11_openTerminal.png)
+
+Start the setup wizard:
+
+```bash
+./codezero setup
+```
+
+![CodeZero](../../../public/install/cli/cZ_12_runSetup.png)
+
+</Step>
+<Step>
+
+## Create the admin account
+
+The wizard has four parts. The first one creates the root administrator. Each question shows its default in
+brackets; press **Enter** to keep it.
+
+![CodeZero](../../../public/install/cli/cZ_13_rootEmailPrompt.png)
+
+Enter the email address of the administrator and press **Enter**.
+
+![CodeZero](../../../public/install/cli/cZ_14_enterRootEmail.png)
+
+Enter a password and press **Enter**. The password isn't shown while you type.
+
+![CodeZero](../../../public/install/cli/cZ_15_enterRootPassword.png)
+
+<Callout type="info">
+  Remember the email and password: you'll log in with them at the end of this guide.
+</Callout>
+
+</Step>
+<Step>
+
+## Choose the runtime profiles
+
+The profiles decide which parts of CodeZero are started:
+
+- **ide**: the IDE you build your <Term name="flow">flows</Term> in
+- **runtime**: the <Term name="runtime" /> that executes your flows
+- **ai**: the AI orchestrator for CodeZero's AI features
+
+Move with the **arrow keys**, select or deselect with **Space**, and confirm with **Enter**. In this guide we
+keep the default: **ide** and **runtime**.
+
+![CodeZero](../../../public/install/cli/cZ_16_chooseProfiles.png)
+
+</Step>
+<Step>
+
+## Choose the runtime artifacts
+
+The third part decides where CodeZero is downloaded from and which version is installed.
+
+Choose the registry the CodeZero images are downloaded from. We keep **github**.
+
+![CodeZero](../../../public/install/cli/cZ_17_chooseRegistry.png)
+
+Choose the edition. We use the **Community Edition (ce)** <Badge variant="ce" />.
+
+![CodeZero](../../../public/install/cli/cZ_18_chooseEdition.png)
+
+Enter the version you copied in the [Choose a version](#choose-a-version) step and press **Enter**.
+
+![CodeZero](../../../public/install/cli/cZ_19_enterVersion.png)
+
+The wizard suggests a matching version for the built-in <Term name="action">actions</Term> (rest-action, cron-action). Press **Enter** to
+use it.
+
+![CodeZero](../../../public/install/cli/cZ_20_actionsVersion.png)
+
+</Step>
+<Step>
+
+## Let the wizard finish
+
+In the last part the wizard generates all tokens and secrets, writes the configuration to `.codezero/.env` and
+`.codezero/docker-compose.yml`, and starts CodeZero. The first start downloads all components and can take a
+few minutes.
+
+![CodeZero](../../../public/install/cli/cZ_21_setupRunning.png)
+
+Afterwards your folder looks like this. Keep `.codezero/` safe: it holds all your secrets.
+
+<Files>
+  <Folder name="codezero" defaultOpen>
+    <File name="codezero" />
+    <File name="codezero-linux-x86_64.tar.gz" />
+    <Folder name=".codezero" defaultOpen>
+      <File name=".env" />
+      <File name="docker-compose.yml" />
+    </Folder>
+  </Folder>
+</Files>
+
+When **CodeZero is ready** appears, the installation is done. The wizard shows the address of your IDE.
+
+![CodeZero](../../../public/install/cli/cZ_22_codezeroReady.png)
+
+</Step>
+<Step>
+
+## Log in
+
+Open the address in your browser. If CodeZero runs on another machine, use that machine's <Term name="IP address" /> instead of
+`localhost`.
+
+Enter the email of the admin account.
+
+![CodeZero](../../../public/install/cli/cZ_23_enterEmail.png)
+
+Enter the password.
+
+![CodeZero](../../../public/install/cli/cZ_24_enterPassword.png)
+
+Click **Login**.
+
+![CodeZero](../../../public/install/cli/cZ_25_clickLogin.png)
+
+</Step>
+<Step>
+
+## Check the installed version
+
+Click the **Application Settings** icon in the sidebar on the left.
+
+![CodeZero](../../../public/install/cli/cZ_26_openApplicationSettings.png)
+
+**Sculptor version** shows the installed version. It matches the version you chose in the wizard.
+
+![CodeZero](../../../public/install/cli/cZ_27_checkVersion.png)
+
+</Step>
+</Steps>
+
+## Managing your installation
+
+Run these commands in the folder that contains `.codezero/`, the folder you ran `./codezero setup` in:
+
+<CommandList>
+  <Command name="./codezero status">Shows the state of every CodeZero service.</Command>
+  <Command name="./codezero logs [service] [-f]">
+    Shows the logs of one service, or of all of them. `-f` keeps following them.
+  </Command>
+  <Command name="./codezero stop">Stops CodeZero.</Command>
+  <Command name="./codezero start">Starts CodeZero again.</Command>
+  <Command name="./codezero configure">
+    Runs the wizard again with your current answers filled in. Your secrets are kept.
+  </Command>
+  <Command name="./codezero plugin ls">Lists the available actions and the ones you installed.</Command>
+  <Command name="./codezero plugin install <name>">
+    Installs an action, e.g. `./codezero plugin install gls-action`.
+  </Command>
+  <Command name="./codezero --upgrade --tag <version>" badges={["experimental"]}>
+    Moves the installation to another version. See [Updating](./updating.mdx).
+  </Command>
+  <Command name="./codezero reset" badges={["destructive"]}>
+    Deletes `.codezero/` with all its secrets and runs the setup from scratch. Use `./codezero configure` if you
+    only want to change something.
+  </Command>
+</CommandList>
+
+---
+
+<NextSteps>
+
+CodeZero is installed and you are logged in as the root administrator. Continue with the
+[Creating a personal project](../tutorials/quick_first_personal_project.mdx) tutorial to get your first sandbox
+ready.
+
+</NextSteps>
