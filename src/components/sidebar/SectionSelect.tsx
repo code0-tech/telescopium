@@ -17,8 +17,12 @@ export function SectionSelect() {
     const router = useRouter()
 
     const tabs = useMemo(() => getLayoutTabs(tree), [tree])
-    const active = tabs.findLast((tab) => isLayoutTabActive(tab, pathname))
-    const visible = tabs.filter((tab) => !tab.unlisted || tab === active)
+    const topLevel = useMemo(() => {
+        const first = tree.children.find((node) => node.type === "page")
+        return first ? { title: "Get started", url: first.url } : undefined
+    }, [tree])
+    const active = tabs.findLast((tab) => isLayoutTabActive(tab, pathname)) ?? topLevel
+    const visible = [...(topLevel ? [topLevel] : []), ...tabs.filter((tab) => !tab.unlisted || tab === active)]
 
     if (visible.length === 0) return null
 
