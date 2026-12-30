@@ -1,8 +1,8 @@
-import {FunctionDefinition} from "@code0-tech/sagittarius-graphql-types";
+import { FunctionDefinition } from "@code0-tech/sagittarius-graphql-types";
 import React from "react";
-import {Card as FumaCard} from "fumadocs-ui/components/card";
-import {IconNote, IconX} from "@tabler/icons-react";
-import {md5} from "js-md5";
+import { Card as FumaCard } from "fumadocs-ui/components/card";
+import { IconNote, IconX } from "@tabler/icons-react";
+import { md5 } from "js-md5";
 
 export interface FunctionCardProps {
     definition?: FunctionDefinition
@@ -30,7 +30,7 @@ export const hashToColor = (s: string, from: number = 25, to: number = 320): str
 
 const FunctionCard: React.FC<FunctionCardProps> = (props) => {
 
-    const {definition} = props
+    const { definition } = props
 
     const splitTemplate = (str: string) =>
         str
@@ -62,14 +62,14 @@ const FunctionCard: React.FC<FunctionCardProps> = (props) => {
     })
 
     return <FumaCard title={""} key={"function-card-" + definition?.identifier}>
-        <div style={{gap: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center"}}>
-            <FumaCard title={""} style={{textWrap: "nowrap", background: "#070514", borderRadius: "1rem", padding: "0.35rem 0.7rem", border: "1px solid #bfbfbf1a"}}>
-                <div style={{gap: "0.35rem", display: "flex", alignItems: "center", justifyContent: "center"}}>
-                    <IconNote color={hashToColor(definition?.identifier ?? "")} size={16}/>
+        <div style={{ gap: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <FumaCard title={""} style={{ textWrap: "nowrap", background: "#070514", borderRadius: "1rem", padding: "0.35rem 0.7rem", border: "1px solid #bfbfbf1a" }}>
+                <div style={{ gap: "0.35rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <IconNote color={hashToColor(definition?.identifier ?? "")} size={16} />
                     {renderedMessage}
                 </div>
             </FumaCard>
-            <FumaCard title={""} style={{background: "#070514", border: "none"}}>
+            <FumaCard title={""} style={{ background: "#070514", border: "none" }}>
                 <div style={{
                     background: "#2c2a36",
                     padding: ".35rem .7rem",
@@ -82,15 +82,15 @@ const FunctionCard: React.FC<FunctionCardProps> = (props) => {
                     fontSize: "12px",
                     marginBottom: "1rem",
                 }}>
-                    <IconNote color={hashToColor(definition?.identifier ?? "")} size={13}/>
+                    <IconNote color={hashToColor(definition?.identifier ?? "")} size={13} />
                     {definition?.names?.[0].content}
-                    <IconX size={13}/>
-            </div>
-                <div style={{flexDirection: "column", gap: "1rem", display: "flex"}}>
+                    <IconX size={13} />
+                </div>
+                <div style={{ flexDirection: "column", gap: "1rem", display: "flex" }}>
                     {definition?.parameterDefinitions?.nodes?.map(pd => (
                         <div key={"param-" + pd?.identifier}>
                             <span>{pd?.names?.[0].content}</span>
-                            <p style={{margin: "0", paddingTop: "0.7rem"}}> {pd?.descriptions?.[0].content}</p>
+                            <p style={{ margin: "0", paddingTop: "0.7rem" }}> {pd?.descriptions?.[0].content}</p>
                             <div style={{
                                 marginTop: "0.7rem",
                                 background: "#191825",
@@ -100,7 +100,7 @@ const FunctionCard: React.FC<FunctionCardProps> = (props) => {
                                 width: "100%",
                                 position: "relative",
                                 display: "block"
-                            }}/>
+                            }} />
                         </div>
                     ))}
                 </div>

@@ -1,18 +1,20 @@
 {
   "pages": [
-    "---Socials---",
-    "[IconBrandGithub][Github](https://github.com/code0-tech)",
-    "[IconWorldWww][Website](https://codezero.build/)",
-    "---Getting started---",
+    "---Get started---",
     "...general",
     "---Actions---",
     "hercules",
     "centaurus",
-    "---IDE---",
+    "---API---",
+    "[IconApi][GraphQL API](/sagittarius/graphql/)",
+    "---Architecture---",
     "sculptor",
     "sagittarius",
-    "---Runtime---",
     "aquila",
-    "taurus"
+    "taurus",
+    "reticulum",
+    "---Links---",
+    "[IconBrandGithub][Github](https://github.com/code0-tech)",
+    "[IconWorldWww][Website](https://codezero.build/)"
   ]
 }

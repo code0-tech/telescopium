@@ -14,10 +14,10 @@ export function createBaseOptions(logoSrc: string): BaseLayoutProps {
     return {
         nav: {
             title: (
-                <>
-                    <img src={logoSrc} alt={"Code0 Logo"} width={20}/>
-                    <span className="font-semibold tracking-normal">CodeZero</span>
-                </>
+                <span role="img" aria-label="CodeZero" className="block h-[18px] aspect-[71.37/14.1] bg-current" style={{
+                    mask: `url(${logoSrc}) no-repeat center / contain`,
+                    WebkitMask: `url(${logoSrc}) no-repeat center / contain`,
+                }}/>
             ),
         },
         links: [],
@@ -28,5 +28,5 @@ export function createBaseOptions(logoSrc: string): BaseLayoutProps {
 
 /** Logo URL including the base path the site is served under (previews). Call on the server only. */
 export function getLogoSrc(): string {
-    return `${process.env.BASE_PATH || ""}/Logo.svg`;
+    return `${process.env.BASE_PATH || ""}/codeZeroLogo.svg`;
 }

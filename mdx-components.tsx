@@ -28,10 +28,18 @@ function createHeading(as: HeadingTag) {
     };
 }
 
+const MAX_UNBROKEN_CODE = 28;
+
+function MdxCode(props: ComponentProps<'code'>) {
+    const long = typeof props.children === 'string' && props.children.length > MAX_UNBROKEN_CODE;
+    return <code data-long={long ? '' : undefined} {...props}/>;
+}
+
 // use this function to get MDX components, you will need it for rendering MDX
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
     return {
         ...defaultMdxComponents,
+        code: MdxCode,
         h1: createHeading('h1'),
         h2: createHeading('h2'),
         h3: createHeading('h3'),
